@@ -57,3 +57,20 @@ PROYECTO_IHC/
 ## 📱 Emulador
 - AVD: `GoRide_API_34` · Pixel 6 · Android 14 (API 34) · google_apis · x86_64
 - Dentro del emulador el host PC es `10.0.2.2`; el móvil lo detecta vía `window.Capacitor.isNativePlatform()` (`app-movil/js/api.js`) y sirve el bundle local por esquema HTTP.
+
+## 🔗 Enlaces de entrega
+
+| Documento / Enlace | Descripción |
+|---|---|
+| **Presentación (Canva)** | [https://canva.link/x9exxspe58r3b75](https://canva.link/x9exxspe58r3b75) — Exposición con Elevator Pitch, demo y resultados |
+| **Informe de Medición PC 10** | `informe/EF_Informe_Medicion_IHUCOM.docx` — Testeo usabilidad: 5 participantes, 6 tareas, SUS 82.5, 86.7% éxito |
+| **Dashboard interactivo** | `/dashboard.html` (solo admin) — 6 gráficas SVG con métricas en tiempo real |
+| **Repositorio GitHub** | [github.com/FabricioIV/Interaccion-Humano-Computador](https://github.com/FabricioIV/Interaccion-Humano-Computador) |
+
+## 📄 Documentos en carpeta `informe/`
+
+| Archivo | Descripción |
+|---|---|
+| `Modelo de Informe (1).docx` | Documento oficial del proyecto (editado en este repo) |
+| `EF_Informe_Medicion_IHUCOM.docx` | **Informe de medición PC 10 completo** (usabilidad, métricas, hallazgos) |
+| `evidencia/` | 4 PNG: landing, admin desktop, admin mobile, dashboard usabilidad |
