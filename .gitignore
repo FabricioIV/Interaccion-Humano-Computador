@@ -1,0 +1,52 @@
+# ============================
+# GoRide · .gitignore
+# ============================
+
+# --- Base de datos (se crea al primer arranque con seed automático) ---
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+
+# --- Dependencias Node (app-movil) ---
+app-movil/node_modules/
+app-movil/package-lock.json
+
+# --- Build Android (se genera con ./gradlew assembleDebug) ---
+app-movil/android/app/build/
+app-movil/android/.gradle/
+app-movil/android/local.properties
+app-movil/android/*.apk
+app-movil/android/*.aab
+
+# --- Archivos temporales y caché ---
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# --- IDE / Editores ---
+.vscode/
+.idea/
+*.code-workspace
+
+# --- Backups y duplicados ---
+**/*BACKUP*
+**/Nueva carpeta/
+**/* - BACKUP*
+**/* - copia*
+*.bak
+*.backup
+
+# --- Archivos grandes / binarios no rastreados ---
+SOFTWARE.zip
+*.pptx
+*.docx
+*.pdf
+
+# --- OS / Sistema ---
+ehthumbs.db
+Desktop.ini

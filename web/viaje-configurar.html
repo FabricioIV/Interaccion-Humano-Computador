@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Selecciona tu ruta</title>
+<meta name="description" content="Define origen y destino y calcula la tarifa real antes de confirmar. Mapa interactivo en la página con indicaciones de Google Maps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active="viajar"></header>
+
+<main id="main" class="page">
+  <nav class="stepper" data-current="configurar" aria-label="Progreso del viaje"></nav>
+  <div class="page-head" style="padding-top:.25rem">
+    <p class="eyebrow">Paso 1 de 5 · Selección de origen y destino</p>
+    <h1>Planifica tu viaje</h1>
+    <p id="map-mode-note">Elige origen y destino en la lista · Google Maps muestra la ruta por las calles.</p>
+  </div>
+
+  <div class="app-grid">
+    <section class="card-block stack" aria-labelledby="route-title">
+      <h2 id="route-title" style="font-size:1.25rem">Tu ruta</h2>
+
+      <div>
+        <label class="field-label" for="origin">A · Origen</label>
+        <select class="input" id="origin"></select>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" id="swap-btn" aria-label="Intercambiar origen y destino" style="align-self:flex-start;margin-left:1.6rem">⇅ Intercambiar</button>
+      <div>
+        <label class="field-label" for="destination">B · Destino</label>
+        <select class="input" id="destination">
+          <option value="" selected>— Elige un destino —</option>
+        </select>
+        <p class="field-error" id="route-error" role="alert"></p>
+      </div>
+
+      <div class="card-block" style="background:var(--bg);padding:.9rem 1rem" aria-live="polite">
+        <div class="row"><span class="muted">Distancia</span><b id="q-distance">— km</b></div>
+        <div class="row"><span class="muted">Duración estimada</span><b id="q-duration">— min</b></div>
+        <div class="row"><span class="muted">Recojo</span><b>conductor a ~4 min</b></div>
+        <label class="field-label" for="surge" style="margin-top:.6rem">Demanda en tu zona <output id="surge-out" for="surge">×1.0</output></label>
+        <input type="range" id="surge" min="1" max="2.5" step="0.1" value="1" style="width:100%;accent-color:var(--teal)" aria-describedby="surge-note">
+        <p class="field-hint" id="surge-note">Tarifa dinámica: sube con la demanda hasta un tope de ×2.5 (RN5). Ahora: <span id="surge-state">tarifa base</span>.</p>
+        <div class="row" style="margin-top:.3rem"><span class="muted">Tarifa estimada</span><b id="q-fare" style="font-size:1.3rem;color:var(--teal)">S/ —</b></div>
+      </div>
+
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="btn btn-ghost" href="inicio.html">← Volver al inicio</a>
+        <button class="btn" type="button" id="confirm-route" style="flex:1;min-width:180px">Confirmar ubicaciones →</button>
+      </div>
+      <p class="small muted">El mapa de abajo es Google Maps; la tarifa y asignación de conductor se gestionan dentro de GoRide.</p>
+    </section>
+
+    <div class="map-panel" id="gmaps-panel" role="application" aria-label="Google Maps — ruta del viaje" style="min-height:440px;background:#EAF1F8;padding:0;position:relative">
+      <iframe id="gmaps-embed" title="Google Maps — ruta entre tu origen y destino" src="https://www.google.com/maps?saddr=UPN+Los+Olivos&daddr=Aeropuerto+Internacional+Jorge+Chávez&hl=es&output=embed" style="width:100%;height:100%;min-height:440px;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/viaje-configurar.js?v=13"></script>
+</body>
+</html>

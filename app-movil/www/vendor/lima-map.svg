@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" aria-label="Mapa de Lima — zona de cobertura GoRide">
+  <rect width="640" height="420" fill="#E4F0EC"/>
+  <ellipse cx="500" cy="80" rx="95" ry="48" fill="#CDE7D6"/>
+  <ellipse cx="105" cy="330" rx="80" ry="55" fill="#CDE7D6"/>
+  <ellipse cx="330" cy="60" rx="70" ry="32" fill="#D8EDDE"/>
+  <path d="M-20,262 C140,240 260,300 420,282 C520,270 600,300 660,288" stroke="#CBE3EE" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <path d="M-30,378 L672,88" stroke="#FFFFFF" stroke-width="30" fill="none"/>
+  <path d="M-30,118 L672,398" stroke="#FFFFFF" stroke-width="22" fill="none"/>
+  <g stroke="#FFFFFF" stroke-width="14" fill="none">
+    <line x1="-20" y1="90" x2="660" y2="90"/>
+    <line x1="-20" y1="170" x2="660" y2="170"/>
+    <line x1="-20" y1="255" x2="660" y2="255"/>
+    <line x1="-20" y1="345" x2="660" y2="345"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-width="14" fill="none">
+    <line x1="140" y1="-20" x2="140" y2="440"/>
+    <line x1="330" y1="-20" x2="330" y2="440"/>
+    <line x1="470" y1="-20" x2="470" y2="440"/>
+  </g>
+  <g fill="#7A918E" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" style="text-transform:uppercase">
+    <text x="480" y="152" transform="rotate(-25 480 152)">AV. JAVIER PRADO</text>
+    <text x="178" y="312" transform="rotate(-25 178 312)">AV. AREQUIPA</text>
+    <text x="150" y="85">LOS OLIVOS</text>
+    <text x="310" y="265">CERCADO</text>
+    <text x="375" y="175">MIRAFLORES</text>
+  </g>
+  <text x="10" y="410" font-family="Arial,sans-serif" font-size="10" font-weight="800" fill="#05302F" letter-spacing="2">LIMA · ZONA GORIDE</text>
+</svg>

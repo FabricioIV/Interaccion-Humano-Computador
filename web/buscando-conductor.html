@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Buscando conductor</title>
+<meta name="description" content="Estamos asignando un conductor disponible según proximidad e idoneidad. Objetivo: menos de 10 segundos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+<style>
+.radar{position:relative;width:150px;height:150px;margin:0 auto}
+.radar-ring{position:absolute;inset:0;border:2px solid var(--teal);border-radius:50%;animation:radar-pulse 2.4s ease-out infinite;opacity:.8}
+.radar-ring:nth-child(2){animation-delay:.8s}
+.radar-ring:nth-child(3){animation-delay:1.6s}
+@keyframes radar-pulse{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.radar-core{position:absolute;inset:38px;background:var(--teal);border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,128,143,.4)}
+.search-status{max-width:520px;margin:0 auto;text-align:center}
+.tip-rot{min-height:1.6em;color:var(--muted);font-size:.92rem}
+.search-progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;max-width:420px;margin:1rem auto 0}
+.search-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--teal));animation:fillup 5s linear forwards}
+@keyframes fillup{from{width:0}to{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active="viajar"></header>
+
+<main id="main" class="page">
+  <nav class="stepper" data-current="buscando" aria-label="Progreso del viaje"></nav>
+
+  <section class="card-block search-status" aria-labelledby="search-title" aria-live="polite">
+    <p class="eyebrow">Paso 3 de 5 · Búsqueda en tiempo real</p>
+    <h1 id="search-title" style="font-size:1.8rem;max-width:none">Buscando conductor disponible…</h1>
+    <p class="muted">Asignación según disponibilidad, proximidad, ETA y calificación (RN2). Objetivo F4: menos de 10 segundos.</p>
+
+    <div class="radar" aria-hidden="true" style="margin-top:1.2rem">
+      <div class="radar-ring"></div>
+      <div class="radar-ring"></div>
+      <div class="radar-ring"></div>
+      <div class="radar-core">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h11l3 4h3v6h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>
+      </div>
+    </div>
+
+    <p class="tip-rot" id="tip" style="margin-top:1rem">Consejo: verifica la placa del vehículo antes de subir.</p>
+    <div class="search-progress" role="progressbar" aria-label="Progreso de búsqueda"><span></span></div>
+
+    <div id="offer-banner" hidden style="display:flex;gap:.8rem;align-items:center;justify-content:space-between;text-align:left;border:1.5px solid #F5D17A;background:#FFFBEB;border-radius:14px;padding:.7rem .9rem;margin:.7rem 0;max-width:460px" role="alertdialog" aria-labelledby="offer-banner-title">
+      <div>
+        <b id="offer-banner-title" style="display:block">Tu conductor propuso una nueva oferta</b>
+        <span id="offer-amount" style="font:800 1.6rem/1.1 'Bricolage Grotesque';color:#B7791F">S/ —</span>
+        <span id="offer-msg" class="small muted" style="display:block;margin-top:.15rem"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4rem;min-width:110px">
+        <button class="btn ok btn-sm" type="button" id="accept-offer">Aceptar</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="reject-offer">Rechazar</button>
+      </div>
+    </div>
+
+    <button class="btn btn-ghost" type="button" id="cancel-search" style="margin-top:1.4rem">Cancelar búsqueda</button>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Modal: cancelar búsqueda -->
+<div class="modal-overlay" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+  <div class="modal" tabindex="-1">
+    <h3 id="cancel-title">¿Cancelar la búsqueda?</h3>
+    <p class="muted small">Dentro de los 3 minutos de tolerancia no hay cargo. Pasado ese plazo se aplica una tarifa fija (RN3).</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-close-modal>Seguir buscando</button>
+      <button type="button" class="btn btn-danger" id="confirm-cancel">Cancelar viaje</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/buscando.js?v=13"></script>
+</body>
+</html>

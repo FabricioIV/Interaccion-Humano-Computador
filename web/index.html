@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Transporte privado confiable en Lima</title>
+<meta name="description" content="GoRide conecta pasajeros y conductores en Lima: tarifa visible antes de confirmar, ETA en tiempo real y conductores verificados.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active="inicio"></header>
+
+<main id="main">
+<div class="wrap" id="inicio">
+
+  <!-- HERO · presentación pública -->
+  <div class="hero">
+    <div>
+      <h1>Pide tu viaje y sabe quién llega, cuándo y a dónde.</h1>
+      <p>GoRide conecta a pasajeros y conductores en zonas urbanas con tiempos de llegada claros, seguimiento en tiempo real y reglas que se explican antes del viaje.</p>
+
+      <!-- CTA visible SIN sesión -->
+      <span class="cta-anon">
+        <a class="btn" href="login.html">Iniciar sesión</a>
+        <a class="btn alt" href="registro.html" style="margin-left:.3rem">Crear cuenta gratis</a>
+      </span>
+      <!-- CTA visible CON sesión -->
+      <span class="cta-auth" hidden>
+        <a class="btn" id="cta-role-home" href="inicio.html">Ir a mi inicio →</a>
+        <a class="btn alt" href="#como-funciona" style="margin-left:.3rem">Cómo funciona ↓</a>
+      </span>
+
+      <div class="facts"><div><b>&lt; 10 s</b>para asignar conductor</div><div><b>18+</b>pasajeros verificados</div><div><b>3 min</b>para cancelar sin costo</div></div>
+    </div>
+    <div class="stage" id="app">
+      <div class="phone"><div class="screen" id="screen">
+
+        <div class="sc on" data-s="0">
+          <h3>Bienvenido a GoRide</h3><small>Ingresa con tu número y recibe un código por SMS.</small>
+          <label class="field" style="margin-top:.5rem"><span aria-hidden="true">+51</span><input aria-label="Teléfono" value="987 654 321" style="border:0;outline:0;width:100%;font:inherit;color:inherit;background:none"></label>
+          <button class="btn" data-go="1" style="margin-top:.4rem">Ingresar con SMS</button>
+          <button class="btn alt" data-go="1" style="color:#05302F">Continuar como invitado</button>
+          <small style="margin-top:auto">Tu ubicación solo se usa con tu consentimiento.</small>
+        </div>
+
+        <div class="sc" data-s="1">
+          <div class="field"><i></i>Av. Pardo 450, Miraflores</div>
+          <div class="field"><i class="d"></i>Aeropuerto Jorge Chávez</div>
+          <div class="map" role="img" aria-label="Mapa con tu ubicación y tres conductores cercanos">
+            <svg viewBox="0 0 260 200" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="9" fill="none"><path d="M0 60H260M0 140H260M70 0V200M180 0V200"/></g><path d="M20 170Q90 140 130 95T230 30" stroke="#00808F" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+            <circle cx="130" cy="95" r="9" fill="#00808F"/><circle cx="130" cy="95" r="16" fill="#00808F" opacity=".2"/><g fill="#05302F"><rect x="52" y="44" width="14" height="14" rx="3"/><rect x="172" y="128" width="14" height="14" rx="3"/><rect x="62" y="132" width="14" height="14" rx="3"/></g></svg></div>
+          <div class="row"><small>3 conductores cerca</small><b>Llegan en 4 min</b></div>
+          <button class="btn" data-go="2">Solicitar viaje</button>
+        </div>
+
+        <div class="sc" data-s="2">
+          <h3>Confirma tu viaje</h3>
+          <div class="card row"><div class="row" style="justify-content:flex-start;gap:.7rem"><div class="avatar" aria-hidden="true">CR</div><div><b>Carlos R.</b><br><small>★ 4,9 · Toyota Yaris · ABC-123</small></div></div></div>
+          <div class="card"><div class="row"><span>Tarifa estimada</span><b>S/ 38,50</b></div><div class="row"><span>Llega en</span><b>4 min</b></div><div class="row"><span>Distancia</span><b>11,4 km</b></div></div>
+          <div class="row" style="gap:.4rem"><span class="field" style="justify-content:center">💳 Tarjeta</span><span class="field" style="justify-content:center">💵 Efectivo</span></div>
+          <small>Cancelar pasados 3 min desde la asignación tiene una tarifa fija.</small>
+          <button class="btn" data-go="3" style="margin-top:auto">Confirmar viaje</button>
+        </div>
+
+        <div class="sc" data-s="3">
+          <div class="map" role="img" aria-label="Mapa en tiempo real con la ruta del viaje"><svg viewBox="0 0 260 200" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="9" fill="none"><path d="M0 60H260M0 140H260M70 0V200M180 0V200"/></g><path d="M20 170Q90 140 130 95T230 30" stroke="#00808F" stroke-width="4" fill="none"/><circle cx="230" cy="30" r="7" fill="#05302F"/><g><circle r="9" fill="#00A88F"><animateMotion dur="8s" repeatCount="indefinite" path="M20 170Q90 140 130 95T230 30"/></circle></g></svg></div>
+          <div class="row"><div><b>Rumbo al aeropuerto</b><br><small>Llegada estimada 6:42 p. m.</small></div><div class="avatar" aria-hidden="true">CR</div></div>
+          <div class="row" style="gap:.5rem"><button class="btn alt" style="color:#05302F">Compartir viaje</button><button class="btn sos">Emergencia</button></div>
+          <button class="btn" data-go="4">Simular llegada</button>
+        </div>
+
+        <div class="sc" data-s="4">
+          <h3>Llegaste a tu destino</h3><small>¿Cómo fue tu viaje con Carlos?</small>
+          <div class="stars" role="radiogroup" aria-label="Calificación de 1 a 5"></div>
+          <div class="card"><div class="row"><span>Total</span><b>S/ 38,50</b></div><small>Recibo enviado a tu correo</small></div>
+          <button class="btn alt" style="color:#05302F">Ver recibo</button>
+          <button class="btn alt" style="color:#05302F">Reportar un incidente</button>
+          <button class="btn" data-go="0" style="margin-top:auto">Terminar</button>
+        </div>
+
+      </div></div>
+      <div class="dots" role="group" aria-label="Pantallas del prototipo"></div>
+      <div class="stepname" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CÓMO FUNCIONA · también pública -->
+<section id="como-funciona" style="background:var(--surface)"><div class="wrap">
+  <p class="eyebrow">Cómo funciona</p>
+  <h2>Viajar con GoRide, en 3 pasos</h2>
+  <div class="flow" style="margin-top:1.25rem;gap:.75rem">
+    <div class="flow-step"><strong style="font-size:1.2rem;color:var(--teal)">1</strong><span><strong>Solicita</strong><br><span class="muted">Elige origen, destino y tipo de servicio en el mapa.</span></span></div>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <div class="flow-step"><strong style="font-size:1.2rem;color:var(--teal)">2</strong><span><strong>Confirma</strong><br><span class="muted">Ves la tarifa exacta y quién será tu conductor antes de pedir.</span></span></div>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <div class="flow-step"><strong style="font-size:1.2rem;color:var(--teal)">3</strong><span><strong>Viaja y llega</strong><br><span class="muted">Sigue al conductor en vivo hasta tu destino. Recibes el recibo.</span></span></div>
+  </div>
+  <p class="muted small" style="margin-top:.9rem">Toca las pantallas del teléfono de arriba para probar el flujo completo: ingreso → elegir destino → confirmar → viaje en curso → calificación.</p>
+</div></section>
+
+<!-- SOLO CON SESIÓN: propuesta para conductores -->
+<section class="auth-only" id="conductores" hidden><div class="wrap split">
+  <div>
+    <h2>Los conductores ven el destino antes de aceptar.</h2>
+    <p class="lead">Es la queja más repetida: aceptar a ciegas y descubrir un viaje largo y mal pagado. Con la información completa, aceptar es una decisión y no una apuesta.</p>
+    <p style="color:#A9C9C4">Prueba la solicitud: tienes 15 segundos antes de que pase al siguiente conductor.</p>
+  </div>
+  <div class="panel req" style="background:var(--surface);color:var(--ink)">
+    <div class="row"><b>Nueva solicitud</b><span style="color:var(--muted)">★ 4,8 pasajero</span></div>
+    <div class="timer" aria-hidden="true"><span id="tm"></span></div>
+    <div class="dest"><small style="color:var(--muted)">Destino</small><br><b>Av. Javier Prado Este 2465, San Borja</b></div>
+    <div class="big">S/ 24,00</div>
+    <dl><dt>Recojo</dt><dd>4 min · 1,2 km</dd><dt>Viaje</dt><dd>22 min · 11,4 km</dd><dt>Zona</dt><dd>Demanda alta ×1,4</dd></dl>
+    <div class="row" style="gap:.6rem"><button class="btn bad" id="rej" style="flex:1">Rechazar</button><button class="btn ok" id="acc" style="flex:1">Aceptar viaje</button></div>
+    <div class="msg" id="dmsg" role="status"></div>
+  </div>
+</div></section>
+
+<!-- SOLO CON SESIÓN: empresas -->
+<section class="auth-only" id="empresas" hidden><div class="wrap split">
+  <div class="panel">
+    <div class="kpis"><div><b>148</b><span>viajes este mes</span></div><div><b>S/ 5 920</b><span>gasto total</span></div><div><b>96 %</b><span>puntualidad</span></div></div>
+    <div class="bars" role="img" aria-label="Gasto semanal: semana 1 baja, semana 4 la más alta"><div style="height:55%"></div><div style="height:70%"></div><div style="height:48%"></div><div style="height:92%"></div></div>
+    <table><thead><tr><th>Área</th><th>Viajes</th><th>Monto</th></tr></thead><tbody>
+    <tr><td>Ventas</td><td>62</td><td>S/ 2 480</td></tr><tr><td>Operaciones</td><td>51</td><td>S/ 2 010</td></tr><tr><td>Gerencia</td><td>35</td><td>S/ 1 430</td></tr></tbody></table>
+  </div>
+  <div>
+    <h2>Control del gasto de movilidad para empresas.</h2>
+    <p class="lead">Una sola cuenta para el traslado de colaboradores, con reportes por área, facturación consolidada y niveles de servicio acordados.</p>
+    <a class="btn alt" href="#reglas">Ver condiciones del servicio</a>
+  </div>
+</div></section>
+
+<!-- SOLO CON SESIÓN: reglas -->
+<section class="auth-only" id="reglas" style="background:var(--surface)" hidden><div class="wrap">
+  <h2>Reglas claras, antes de pedir el viaje.</h2>
+  <p class="lead">Todo lo que afecta tu tarifa o tu cuenta está a la vista.</p>
+  <div class="rules">
+    <div><b>Cancelación</b><span>Pasados 3 minutos desde la asignación, se cobra una tarifa fija de cancelación.</span></div>
+    <div><b>Reembolsos</b><span>Las fallas comprobadas se reembolsan en un máximo de 72 horas.</span></div>
+    <div><b>Verificación</b><span>Conductores y pasajeros verifican identidad y documentos antes de operar.</span></div>
+    <div><b>Calidad</b><span>Un promedio menor a 4,2 en 30 días lleva a suspensión y re-evaluación.</span></div>
+    <div><b>Pagos</b><span>Tres pagos fallidos seguidos bloquean la cuenta de forma temporal.</span></div>
+    <div><b>Tarifa dinámica</b><span>Sube con la demanda, con un tope de 2,5 veces la tarifa base.</span></div>
+  </div>
+  <div class="panel calc"><label for="dm"><b>Simula la demanda</b></label><input id="dm" type="range" min="1" max="2.5" step="0.1" value="1"><div>Tarifa base S/ 15,00 → <b id="fare">S/ 15,00</b> <span id="mult" style="color:var(--muted)">(×1,0)</span></div></div>
+</div></section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
+<script src="js/landing-gate.js?v=13"></script>
+</body>
+</html>

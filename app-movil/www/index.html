@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#00808F">
+<meta name="application-name" content="GoRide">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>GoRide · App móvil</title>
+<meta name="description" content="GoRide móvil: pide un viaje, gestiona tu panel de conductor y verifica usuarios desde el teléfono. Misma base de datos SQLite que la web.">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+<a class="skip" href="#app" style="position:absolute;left:-9999px;top:0;background:var(--yellow);color:#000;padding:8px 14px;z-index:1000;border-radius:0 0 10px 0;font-weight:800">Saltar al contenido</a>
+
+<div class="appt" id="app">
+
+  <!-- ============ LOGIN SCREEN (pre-auth) ============ -->
+  <section class="screen" data-screen="login" id="screen-login" aria-labelledby="login-title">
+    <div class="login-wrap" style="padding-bottom:30px">
+      <div class="login-mark" aria-hidden="true"><span>G</span></div>
+      <div>
+        <h1 class="login-title" id="login-title">GoRide</h1>
+        <p class="login-sub">Pide tu viaje en segundos: tarifa transparente, ETA en vivo y conductor verificado.</p>
+      </div>
+
+      <form class="login-cta" id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Correo electrónico</label>
+          <input id="login-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="tucorreo@goride.com" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Contraseña</label>
+          <input id="login-password" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+        </div>
+        <button class="btn dark block" type="submit" id="btn-login">Entrar</button>
+        <p class="small muted center" id="login-error" role="alert" aria-live="polite" style="min-height:1.4em"></p>
+      </form>
+
+      <div class="demo-row" role="note" aria-label="Cuentas demostrativas">
+        <button class="chip solid" data-demo="pasajero@goride.com" type="button">Pasajero demo</button>
+        <button class="chip solid" data-demo="conductor@goride.com" type="button">Conductor demo</button>
+        <button class="chip solid" data-demo="admin@goride.com" type="button">Admin demo</button>
+      </div>
+      <p class="small muted center" style="margin-top:2px">Contraseña para todos: <strong>goride123</strong></p>
+    </div>
+  </section>
+
+  <!-- ============ HEADER (post-auth) ============ -->
+  <header class="app-header" id="app-header" hidden>
+    <a class="brand" href="./index.html" aria-label="GoRide inicio">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-name">Go<span>Ride</span></span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" id="toggle-contrast" aria-pressed="false" aria-label="Alternar alto contraste">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <span class="badge ok" id="header-role">Pasajero</span>
+      <button class="icon-btn" type="button" id="btn-logout" aria-label="Cerrar sesión">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ PANTALLA INICIO (pasajero) ============ -->
+  <section class="screen" data-screen="inicio" id="screen-inicio" hidden aria-labelledby="inicio-title">
+    <p class="eyebrow">Inicio del pasajero</p>
+    <h2 class="screen-title" id="inicio-title">Hola, <span data-user-nombres></span></h2>
+    <p class="screen-sub">3 conductores cerca aceptados. Tu próximo viaje está a un toque.</p>
+
+    <div class="map-wrap" role="application" aria-label="Mapa de Lima con tu ubicación y conductores cercanos">
+      <span class="map-float">📍 UPN · Los Olivos</span>
+      <div id="map"></div>
+    </div>
+
+    <div class="card card-alt">
+      <div class="row-flex between"><div><p class="eyebrow" style="color:#9FC6BF;margin:0 0 4px">Próximo recogido</p><h3 style="margin:0;color:#fff;font:800 1.25rem/1 system-ui;letter-spacing:-.01em">~4 minutos</h3></div><span class="badge ok" style="background:#0E4B4A;color:#EAF7F4">En vivo</span></div>
+      <div class="kv-grid" style="margin-top:12px">
+        <div class="kv" style="background:rgba(255,255,255,.09);color:#EAF7F4"><b id="alta-demand">1.4×</b><span style="color:#9FC6BF">Demanda</span></div>
+        <div class="kv" style="background:rgba(255,255,255,.09);color:#EAF7F4"><b>98%</b><span style="color:#9FC6BF">Conductores</span></div>
+      </div>
+    </div>
+
+    <div class="card mt-1">
+      <div class="row-flex between"><h3 style="margin:0">¿A dónde vamos?</h3><a class="small" style="color:var(--teal);font-weight:700;text-decoration:none" href="#viaje" data-action="goto-viaje">Planificar viaje →</a></div>
+      <div class="h-chips" style="margin-top:10px">
+        <button class="chip teal" data-destino="upn-oli" type="button">UPN · Los Olivos</button>
+        <button class="chip teal" data-destino="jorge-chavez" type="button">Aeropuerto</button>
+        <button class="chip teal" data-destino="miraflores" type="button">Miraflores</button>
+        <button class="chip teal" data-destino="san-isidro" type="button">San Isidro</button>
+      </div>
+    </div>
+
+    <button class="fab" id="fab-solicitar" aria-label="Solicitar un viaje ahora" data-action="goto-viaje">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30" aria-hidden="true"><path d="M5 17H3v-5l2-6h11l4 5h2v6h-2M7 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+    </button>
+  </section>
+
+  <!-- ============ PANTALLA SOLICITUD DE VIAJE ============ -->
+  <section class="screen" data-screen="viaje" id="screen-viaje" hidden aria-labelledby="viaje-title">
+    <p class="eyebrow">Solicito un viaje</p>
+    <h2 class="screen-title" id="viaje-title">Elige origen y destino</h2>
+    <p class="screen-sub">La tarifa se actualiza con la distancia real y la demanda actual.</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="viaje-origen">Punto de partida</label>
+        <select id="viaje-origen"></select>
+      </div>
+      <button class="chip solid small" id="geo-origen" type="button" aria-label="Usar ubicación actual via GPS">📍 Usar mi ubicación actual</button>
+      <p class="screen-sub" id="gps-status" style="min-height:1.2em;margin:4px 0 0"></p>
+
+      <div class="field" style="margin-top:10px">
+        <label for="viaje-destino">Punto de destino</label>
+        <select id="viaje-destino"><option value="">— Elige un destino —</option></select>
+      </div>
+
+      <div class="row-flex" style="gap:8px;margin-bottom:10px" role="group" aria-label="Tipo de servicio">
+        <button class="chip" data-service="estandar" aria-pressed="true" type="button">Estándar</button>
+        <button class="chip" data-service="adaptado" aria-pressed="false" type="button">Adaptado ♿</button>
+        <button class="chip" data-service="xl" aria-pressed="false" type="button">XL · 6 pas.</button>
+      </div>
+      <div class="field" id="field-dispositivo" hidden>
+        <label for="viaje-dispositivo">Dispositivo de asistencia</label>
+        <select id="viaje-dispositivo">
+          <option>Silla de ruedas manual</option>
+          <option>Silla de ruedas eléctrica</option>
+          <option>Andador / muleta</option>
+          <option>Otro dispositivo</option>
+        </select>
+        <div class="field" style="margin-top:8px;margin-bottom:0">
+          <label for="viaje-dimensiones">Dimensiones (largo × ancho, cm)</label>
+          <input id="viaje-dimensiones" type="text" inputmode="numeric" placeholder="110 × 68" aria-describedby="dim-hint">
+        </div>
+        <p class="field-hint" id="dim-hint">Asignaremos un vehículo con rampa y espacio para estas dimensiones.</p>
+      </div>
+
+      <div class="card-alt" style="margin-top:8px;border-radius:var(--radius-sm);padding:14px">
+        <div class="row-flex between"><span style="color:#9FC6BF">Tarifa estimada</span><span class="charge"><span class="val" id="quote-total">S/ —</span></span></div>
+        <div style="display:flex;gap:14px;color:#9FC6BF;font-size:.82rem;margin-top:6px;flex-wrap:wrap">
+          <span>📏 <strong id="quote-dist" style="color:#EAF7F4">— km</strong></span>
+          <span>⏱ <strong id="quote-time" style="color:#EAF7F4">— min</strong></span>
+          <span>🚗 recojo en ~4 min</span>
+        </div>
+      </div>
+
+      <button class="btn block round-top mt-1" type="button" id="btn-confirm-trip" style="min-height:56px;border-radius:var(--radius-sm)">Confirmar y buscar conductor</button>
+      <p class="field-error" id="viaje-error" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA BUSCANDO CONDUCTOR ============ -->
+  <section class="screen" data-screen="buscando" id="screen-buscando" hidden aria-labelledby="buscando-title">
+    <p class="eyebrow">Búsqueda en curso</p>
+    <h2 class="screen-title" id="buscando-title">Buscando conductor…</h2>
+    <p class="screen-sub">Asignando según disponibilidad, proximidad y ETA. <em>Espera ~10 segundos</em>.</p>
+    <div class="card" style="text-align:center;padding:24px 14px">
+      <div style="width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:var(--teal);display:grid;place-items:center;animation:pulseDot 1.6s ease-in-out infinite" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 2 4 6 4 12s4 10 8 10 8-4 8-10S16 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Esperando asignación…</h3>
+      <p class="muted" id="buscando-sub">Podemos tardar hasta 10 s. Tu viaje:</p>
+      <div class="kv-grid center"><div class="kv"><b id="viajes-resumen">S/ —</b><span>Tarifa</span></div><div class="kv"><b id="viajes-destino-text" style="font-size:1rem;line-height:1.2;color:var(--ink,#05302F)">—</b><span>Destino</span></div></div>
+
+      <div class="card" id="buscando-offer" hidden style="background:#FFFBEB;border:1.5px solid #F5D17A;margin-top:10px;text-align:left">
+        <p class="eyebrow" style="color:#B7791F">Tu conductor propuso otra oferta</p>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px"><span style="color:var(--muted)">Nuevo monto</span><b style="font:800 1.6rem/1 system-ui;color:#B7791F" id="offer-amount">S/ —</b></div>
+        <div class="row-flex" style="gap:8px;margin-top:8px">
+          <button class="btn ok block" id="accept-offer" type="button" style="flex:1">Aceptar</button>
+          <button class="btn outline block" id="reject-offer" type="button" style="flex:1">Rechazar</button>
+        </div>
+      </div>
+
+      <button class="btn outline block" id="btn-cancel-search" type="button" style="margin-top:12px">Cancelar solicitud</button>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA EN RUTA / VIAJE ACTIVO ============ -->
+  <section class="screen" data-screen="enruta" id="screen-enruta" hidden aria-labelledby="enruta-title">
+    <p class="eyebrow">Viaje en curso</p>
+    <h2 class="screen-title" id="enruta-title">Tu conductor está en camino</h2>
+    <p class="screen-sub" id="enruta-eta">Llegada al punto de recojo en ~4 min</p>
+    <div class="map-wrap" role="application" aria-label="Mapa con la ruta del viaje">
+      <span class="map-float" id="enruta-map-status">En camino</span>
+      <div id="map-enruta" style="height:100%;width:100%"></div>
+    </div>
+    <div class="card">
+      <div class="item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div><div><p class="t" id="enruta-conductor">— Conductor</p><p class="s" id="enruta-carro">Auto · Placa —</p></div><div class="a"><strong class="price" id="enruta-fare">S/ —</strong></div></div>
+      <div class="row-flex between mt-1"><div><p class="eyebrow">Destino</p><strong id="enruta-destino">—</strong></div><span class="badge info">● En vivo</span></div>
+    </div>
+    <div class="row-flex mt-1" style="gap:8px">
+      <button class="btn outline block" id="btn-call-driver" type="button" style="flex:1">📞 Contactar</button>
+      <button class="btn block" id="btn-complete-trip" type="button" style="flex:1;background:var(--green);color:#03211D">Finalizar viaje</button>
+    </div>
+
+    <div class="card" id="rating-card" hidden style="margin-top:10px;text-align:center">
+      <p class="eyebrow">Califica tu viaje</p>
+      <h3>¿Cómo fue tu experiencia?</h3>
+      <div id="stars-row" role="radiogroup" aria-label="Califica de 1 a 5" style="display:flex;gap:10px;justify-content:center;margin:8px 0"></div>
+      <p class="small muted" id="rating-msg" style="min-height:1.4em"></p>
+      <button class="btn block" id="btn-submit-rating" type="button" disabled>Enviar calificación</button>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA HISTORIAL ============ -->
+  <section class="screen" data-screen="historial" id="screen-historial" hidden aria-labelledby="hist-title">
+    <p class="eyebrow">Historial de viajes</p>
+    <h2 class="screen-title" id="hist-title">Mis viajes</h2>
+    <div class="kv-grid mt-1" role="status" aria-live="polite">
+      <div class="kv"><b id="hist-count">0</b><span>viajes</span></div>
+      <div class="kv"><b id="hist-total">S/ —</b><span>gasto total</span></div>
+    </div>
+    <div class="list mt-1" id="hist-list" aria-live="polite"></div>
+    <p class="small muted center" id="hist-empty" hidden>Aún no tienes viajes. <a href="#viaje" data-action="goto-viaje" style="color:var(--teal);font-weight:700">Solicita el primero</a>.</p>
+  </section>
+
+  <!-- ============ PANTALLA PERFIL (pasajero/conductor) ============ -->
+  <section class="screen" data-screen="perfil" id="screen-perfil" hidden aria-labelledby="perfil-title">
+    <p class="eyebrow">Mi cuenta</p>
+    <h2 class="screen-title" id="perfil-title">Mi perfil</h2>
+    <div class="card" style="display:flex;gap:12px;align-items:center">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:800 1.4rem/1 system-ui" id="perfil-initials">F</div>
+      <div>
+        <p class="t" style="font:800 1.1rem/1.2 system-ui"><span data-user-nombres></span> <span data-user-apellidos></span></p>
+        <p class="s" style="color:var(--muted)" id="perfil-email">—</p>
+        <p class="s" style="color:var(--muted);font-size:.75rem" id="perfil-role">Pasajero · Verificado</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:6px">Configuración</h3>
+      <ul class="list" style="list-style:none;padding:0;margin:0;gap:0">
+        <li class="row-flex between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>Notificaciones de viajes</span><span class="badge ok">Activadas</span></li>
+        <li class="row-flex between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>Alto contraste</span><button class="icon-btn" id="perfil-contrast" aria-pressed="false" aria-label="Alternar alto contraste">◐</button></li>
+        <li class="row-flex between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>Idioma</span><span class="small muted">Español (Perú)</span></li>
+        <li class="row-flex between" style="padding:10px 0"><span>Análisis de uso (anónimas)</span><span class="small muted">Desactivado</span></li>
+      </ul>
+    </div>
+    <div class="card card-alt">
+      <p class="eyebrow" style="color:#9FC6BF;margin:0 0 4px">Cuenta verificada</p>
+      <h3 style="color:#fff;margin-bottom:4px">Salud y seguridad</h3>
+      <p style="color:#9FC6BF;margin:0">Documentos al día · Conductor verificado GO (rating 4.9).</p>
+    </div>
+    <button class="btn outline block" id="perfil-logout" type="button" style="margin-top:6px;color:var(--warn);border-color:var(--warn-line)">Cerrar sesión</button>
+  </section>
+
+  <!-- ============ PANTALLA DISPONIBILIDAD (conductor) ============ -->
+  <section class="screen" data-screen="disp" id="screen-disp" hidden aria-labelledby="disp-title">
+    <p class="eyebrow">Panel del conductor</p>
+    <h2 class="screen-title" id="disp-title">Hola, <span data-user-nombres></span></h2>
+    <p class="screen-sub">Gestiona tu disponibilidad, recibe solicitudes y haz seguimiento de tu jornada.</p>
+
+    <div class="switch-wrap">
+      <div>
+        <p class="eyebrow" style="margin:0 0 2px">Estado</p>
+        <p style="font:800 1.35rem/1 system-ui;color:var(--deep);margin:0" id="disp-state-label">Disponible</p>
+        <p style="color:var(--muted);font-size:.78rem;margin:2px 0 0" id="disp-state-note">Recibirás solicitudes en tu zona.</p>
+      </div>
+      <button class="switch" id="disp-toggle" type="button" role="switch" aria-checked="true" aria-label="Alternar disponibilidad"></button>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Verificación (RN1)</p>
+      <ul class="list" id="disp-verification" style="margin-top:6px;gap:4px"></ul>
+      <div class="card-alt mt-2" style="border-radius:var(--radius-sm)"><p class="eyebrow" style="color:#9FC6BF;margin:0 0 2px">Hoy</p><div class="row-flex between"><div class="kv" style="background:transparent;padding:0"><b style="color:#fff;font-size:1.5rem">S/ 0.00</b><span style="color:#9FC6BF;font-size:.7rem">ganancia hoy</span></div><button class="chip solid" id="hist-hoy" type="button">Ver viajes</button></div><div class="kv-grid" style="grid-template-columns:repeat(3,1fr);margin-top:8px"><div class="kv" style="background:rgba(255,255,255,.08);color:#EAF7F4;padding:8px"><b id="disp-viajes-hoy" style="font-size:1.1rem">0</b><span style="color:#9FC6BF;font-size:.65rem">viajes</span></div><div class="kv" style="background:rgba(255,255,255,.08);color:#EAF7F4;padding:8px"><b id="disp-tasa" style="font-size:1.1rem">92%</b><span style="color:#9FC6BF;font-size:.65rem">aceptación</span></div><div class="kv" style="background:rgba(255,255,255,.08);color:#EAF7F4;padding:8px"><b id="disp-rating" style="font-size:1.1rem">★ 4.9</b><span style="color:#9FC6BF;font-size:.65rem">rating 30d</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA SOLICITUDES (conductor) ============ -->
+  <section class="screen" data-screen="solicitudes" id="screen-solicitudes" hidden aria-labelledby="solicitudes-title">
+    <p class="eyebrow">Solicitudes · Tiempo real</p>
+    <h2 class="screen-title" id="solicitudes-title">Solicitudes entrantes</h2>
+    <p class="screen-sub">Aparecen aquí en vivo conforme un pasajero confirma un viaje. Encontrarás destino, distancia y ganancia visibles antes de aceptar.</p>
+
+    <div class="card" id="req-card" hidden>
+      <div class="row-flex between"><span class="pulse">En vivo</span><span style="color:var(--muted);font-size:.75rem" id="req-countdown">60 s</span></div>
+      <div id="req-progress" style="height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0"><span id="req-progress-fill" style="display:block;height:100%;width:100%;background:var(--teal);transition:width .25s linear"></span></div>
+      <h3>Completar el enchadre</h3>
+      <div class="item mt-1"><div class="ic" style="background:#EAF4F3;color:var(--deep);font:800 1rem/1 system-ui">F</div><div><p class="t" id="req-pasajero">Fabricio Inca Vásquez</p><p class="s">★ 4.8 · pasajero verificado</p></div><div class="a"><strong class="price" id="req-fare">S/ 0.00</strong></div></div>
+      <div class="card-alt" style="border-radius:var(--radius-sm);padding:12px;margin-top:10px;color:#EAF7F4"><p class="eyebrow" style="color:#9FC6BF;margin:0 0 2px">Destino</p><div style="font:800 .95rem/1.2 system-ui;color:#fff" id="req-dest">—</div><div style="color:#9FC6BF;font-size:.75rem;margin-top:4px"><span id="req-dist">— km</span> · <span id="req-eta">— min</span></div></div>
+
+      <div class="card" id="offer-card" hidden style="background:#FFFBEB;border:1px solid #F5D17A;margin-top:8px"><p class="eyebrow" style="color:#B7791F;margin:0 0 4px">Tu oferta</p><div class="row-flex between"><span class="small muted">Monto propuesto</span><strong style="color:#B7791F;font:800 1.15rem/1 system-ui" id="offer-propuesto">S/ —</strong></div></div>
+
+      <div class="row-flex mt-1" style="gap:8px">
+        <button class="btn outline block" id="req-reject" type="button" style="flex:1;color:var(--warn);border-color:var(--warn-line)">Rechazar</button>
+        <button class="btn ok block" id="req-accept" type="button" style="flex:1.4">Aceptar viaje</button>
+      </div>
+      <button class="btn outline block small mt-1" id="req-change-offer" type="button" style="margin-top:8px">Cambiar oferta</button>
+    </div>
+
+    <div class="card center" id="req-empty">
+      <div class="pulse" style="justify-content:center">En vivo</div>
+      <h3>Esperando solicitudes…</h3>
+      <p class="muted">Cuando un pasajero confirme un viaje en tu zona, aparecerá aquí.</p>
+      <p class="small muted" id="solicitudes-live-note">Actualizado cada 2.5 segundos.</p>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA VIAJE EN CURSO (conductor) ============ -->
+  <section class="screen" data-screen="enruta-driver" id="screen-enruta-driver" hidden aria-labelledby="erd-title">
+    <p class="eyebrow">Viaje en curso</p>
+    <h2 class="screen-title" id="erd-title">Viaje activo</h2>
+    <p class="screen-sub" id="erd-eta">Dirígete al punto de recojo.</p>
+    <div class="card" style="text-align:center;padding:22px 14px">
+      <p class="eyebrow" style="color:var(--teal)">Pasajero</p>
+      <h3 id="erd-pasajero">—</h3>
+      <p class="small muted">Recojo:</p>
+      <p id="erd-pickup" style="font-weight:700">—</p>
+      <p class="small muted">Destino:</p>
+      <p id="erd-dest" style="font-weight:700">—</p>
+      <div style="display:flex;justify-content:center;gap:16px;margin-top:14px"><div class="kv" style="padding:6px 10px"><b id="erd-dist">— km</b><span>distancia</span></div><div class="kv" style="padding:6px 10px"><b id="erd-fare">S/ —</b><span>tarifa</span></div></div>
+      <button class="btn block" id="erd-complete" type="button" style="margin-top:16px;min-height:54px;background:var(--green);color:#03211D">Completar viaje</button>
+      <a class="btn outline small mt-1" href="tel:+51987654321">📞 Llamar al pasajero</a>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA GANANCIAS (conductor) ============ -->
+  <section class="screen" data-screen="ganancias" id="screen-ganancias" hidden aria-labelledby="ganancias-title">
+    <p class="eyebrow">Mis ganancias</p>
+    <h2 class="screen-title" id="ganancias-title">Tus ingresos</h2>
+    <div class="big-stat" id="gan-hoy"><div><b id="gan-today">S/ 0.00</b><span>Hoy · libre</span></div><b style="color:var(--teal);font-size:1rem">85% aceptación</b></div>
+    <div class="kv-grid" style="margin-top:14px"><div class="kv"><b id="gan-total">S/ 0.00</b><span>esta semana</span></div><div class="kv"><b id="gan-proyect">S/ 0.00</b><span>proyección</span></div></div>
+    <div class="card mt-1" id="gan-chart" aria-label="Ganancias diarias · últimos 7 días">
+      <h3 style="margin-bottom:8px">Ganancias · últimos 7 días</h3>
+      <div id="gan-bars" style="display:flex;gap:6px;align-items:flex-end;height:90px" role="img" aria-label="Barras de ganancia por día de la semana"></div>
+      <div class="row-flex between" id="gan-days" style="margin-top:6px;font-size:.7rem;color:var(--muted)"></div>
+    </div>
+    <button class="btn block mt-1" id="gan-withdraw" type="button">Retirar a mi cuenta ← Simulación</button>
+  </section>
+
+  <!-- ============ PANTALLA RESUMEN (admin) ============ -->
+  <section class="screen" data-screen="resumen" id="screen-resumen" hidden aria-labelledby="resumen-title">
+    <p class="eyebrow">Panel de administración</p>
+    <h2 class="screen-title" id="resumen-title">Resumen GoRide</h2>
+    <div class="kv-grid" style="margin-top:4px">
+      <div class="kv"><b id="adm-users">0</b><span>usuarios</span></div>
+      <div class="kv"><b id="adm-drivers">0</b><span>conductores</span></div>
+      <div class="kv"><b id="adm-approbed">0</b><span>aprobados</span></div>
+      <div class="kv"><b id="adm-pending">0</b><span>pendientes</span></div>
+    </div>
+    <div class="card card-alt mt-1">
+      <p class="eyebrow" style="color:#9FC6BF;margin:0 0 4px">Ventas brutas</p>
+      <h3 style="color:#fff;margin:0">S/ <span id="adm-gmv">0.00</span></h3>
+      <p style="color:#9FC6BF;margin:6px 0 0">Comisión 20% GoRide = <strong id="adm-commission" style="color:#fff">S/ 0.00</strong></p>
+    </div>
+    <div class="card mt-1">
+      <h3 style="margin-bottom:6px">Viajes · últimos 14 días</h3>
+      <div id="adm-daily" style="display:flex;gap:4px;align-items:flex-end;height:70px"></div>
+      <div class="row-flex between" id="adm-daily-labels" style="font-size:.62rem;color:var(--muted);margin-top:4px"></div>
+    </div>
+    <p class="small muted center" id="adm-live-note">Se actualiza cada 5 segundos.</p>
+  </section>
+
+  <!-- ============ PANTALLA VERIFICACIÓN (admin) ============ -->
+  <section class="screen" data-screen="conductores" id="screen-conductores" hidden aria-labelledby="con-title">
+    <p class="eyebrow">Verificación (RN1)</p>
+    <h2 class="screen-title" id="con-title">Conductores</h2>
+    <p class="screen-sub">Apruebas o rechazas las nuevas solicitudes para que puedan recibir viajes.</p>
+    <div class="list" id="conductores-list" aria-live="polite"></div>
+    <p class="small muted center" id="con-empty" hidden>No hay conductores registrados.</p>
+  </section>
+
+  <!-- ============ PANTALLA VIAJES (admin) ============ -->
+  <section class="screen" data-screen="viajes-admin" id="screen-viajes-admin" hidden aria-labelledby="vadm-title">
+    <p class="eyebrow">Todos los viajes de la plataforma</p>
+    <h2 class="screen-title" id="vadm-title">Viajes</h2>
+    <div class="chip" id="viajes-filter-chip" style="position:sticky;top:0"></div>
+    <div class="h-chips mt-1" role="group" aria-label="Filtrar por estado">
+      <button class="chip" data-viajes-filter="" aria-pressed="true" type="button">Todos</button>
+      <button class="chip" data-viajes-filter="buscando" aria-pressed="false" type="button">En búsqueda</button>
+      <button class="chip" data-viajes-filter="completado" aria-pressed="false" type="button">Completados</button>
+      <button class="chip" data-viajes-filter="cancelado" aria-pressed="false" type="button">Cancelados</button>
+    </div>
+    <div class="list mt-1" id="viajes-list" aria-live="polite"></div>
+    <p class="small muted center" id="viajes-empty" hidden>Sin viajes para este filtro.</p>
+  </section>
+
+  <!-- ============ PANTALLA CUENTA (admin) ============ -->
+  <section class="screen" data-screen="perfil-admin" id="screen-perfil-admin" hidden aria-labelledby="padm-title">
+    <p class="eyebrow">Administrador</p>
+    <h2 class="screen-title" id="padm-title">Cuenta</h2>
+    <div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:64px;height:64px;border-radius:14px;background:var(--deep);color:#fff;display:grid;place-items:center;font:900 1.6rem/1 system-ui">A</div><div><p class="t" style="font:800 1.1rem/1.2 system-ui">Administrador GoRide</p><p class="s" style="color:var(--muted)">admin@goride.com · verificado</p></div></div>
+    <div class="card"><p class="small muted" style="margin-bottom:4px">Cuenta administrativa demo. En producción, este acceso exige 2FA obligatorio.</p></div>
+    <button class="btn outline block" id="padm-logout" type="button" style="color:var(--warn);border-color:var(--warn-line)">Cerrar sesión</button>
+  </section>
+
+  <!-- ============ MODAL · Cambiar oferta ============ -->
+  <div class="modal" id="modal-cambiar-oferta" role="dialog" aria-modal="true" aria-labelledby="modal-oferta-title" hidden>
+    <div class="modal-card">
+      <p class="eyebrow" id="modal-oferta-title">Cambiar oferta</p>
+      <h3>Propone otro monto al pasajero</h3>
+      <div class="field"><label for="oferta-monto">Monto (S/)</label><input id="oferta-monto" type="number" inputmode="decimal" min="5" max="500" step="0.50"></div>
+      <div class="field"><label for="oferta-msg">Mensaje (opcional)</label><input id="oferta-msg" type="text" maxlength="140" placeholder="Ej: no cubrimos el peaje"></div>
+      <div class="row-flex" style="gap:8px;margin-top:6px"><button class="btn outline block" id="oferta-cancel" type="button" style="flex:1">Cancelar</button><button class="btn block" id="oferta-send" type="button" style="flex:1">Enviar</button></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL · Recibo ============ -->
+  <div class="modal" id="modal-recibo" role="dialog" aria-modal="true" aria-labelledby="recibo-title" hidden>
+    <div class="modal-card" id="recibo-card"></div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ============ TAB BAR (bottom) ============ -->
+  <nav class="tabbar" id="tabbar" hidden aria-label="Navegación principal"></nav>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/api.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>

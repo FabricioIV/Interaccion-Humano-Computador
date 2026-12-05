@@ -1,0 +1,9 @@
+{
+  "appId": "es.upn.goride",
+  "appName": "GoRide",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

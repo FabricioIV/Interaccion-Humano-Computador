@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · El proyecto — Informe completo (Grupo 5)</title>
+<meta name="description" content="Resumen interactivo del informe del Grupo 5: roles, problema, requerimientos, reglas de negocio, Business Model Canvas, Design Thinking, persona y accesibilidad.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active="proyecto"></header>
+
+<main id="main" class="page">
+  <div class="page-head">
+    <p class="eyebrow">ANÁLISIS Y DISEÑO DE LA APLICACIÓN GORIDE · GRUPO 5</p>
+    <h1>El proyecto, según el informe</h1>
+    <p>Todo lo que sustenta a GoRide: roles del equipo, problema, requerimientos, reglas, canvas, Design Thinking y accesibilidad — en versión navegable.</p>
+  </div>
+
+  <div class="project-layout">
+    <!-- Navegación lateral -->
+    <nav class="side-nav" aria-label="Secciones del informe">
+      <a href="#resumen">Resumen</a>
+      <a href="#equipo">Equipo (PC 3)</a>
+      <a href="#problema">El problema · Ishikawa</a>
+      <a href="#requerimientos">Requerimientos (PC 3)</a>
+      <a href="#reglas">Reglas de negocio (PC 3)</a>
+      <a href="#canvas">Business Model Canvas (PC 4)</a>
+      <a href="#design-thinking">Design Thinking (PC 5)</a>
+      <a href="#persona">User Persona · Olivia (PC 7)</a>
+      <a href="#stories">User Stories (PC 7)</a>
+      <a href="#flujo">Flujo del usuario</a>
+      <a href="#accesibilidad">Accesibilidad (PC 8 · PC 13)</a>
+      <a href="#tecnologia">Tecnología web (PC 9–13)</a>
+    </nav>
+
+    <div>
+      <!-- Resumen -->
+      <section class="report-section" id="resumen" aria-labelledby="resumen-title">
+        <p class="eyebrow">Resumen ejecutivo</p>
+        <h2 id="resumen-title">GoRide: transporte seguro, rápido y confiable</h2>
+        <p>GoRide es una aplicación de transporte privado orientada a personas mayores de 18 años que necesitan movilizarse de manera segura y eficiente en zonas urbanas. Conecta pasajeros y conductores mediante una plataforma intuitiva: solicitud de viajes, ETA visible y seguimiento en tiempo real (I. Introducción).</p>
+        <div class="kpi-tiles" style="grid-template-columns:repeat(4,1fr);margin-top:.8rem;margin-bottom:0">
+          <div class="kpi"><b>2</b><span>perfiles: pasajero y conductor</span></div>
+          <div class="kpi"><b>10 + 10</b><span>requerimientos funcionales y no funcionales</span></div>
+          <div class="kpi"><b>10</b><span>reglas de negocio RN1–RN10</span></div>
+          <div class="kpi"><b>11</b><span>wireframes de alta fidelidad evaluados</span></div>
+        </div>
+      </section>
+
+      <!-- Equipo -->
+      <section class="report-section" id="equipo" aria-labelledby="equipo-title">
+        <p class="eyebrow">II.2 · Definición de roles del equipo (PC 3)</p>
+        <h2 id="equipo-title">Equipo ágil — Scrum</h2>
+        <div class="grid-2" style="margin-top:.6rem">
+          <div class="mini-card"><b>Scrum Master — Marcelo Escurra Fazz</b>Facilita ceremonias (planning, daily, revisión y retrospectiva), remueve impedimentos, coordina sprints y vela por las prácticas ágiles.</div>
+          <div class="mini-card"><b>Product Owner — Joaquin Perez Vargas</b>Prioriza el backlog, define la visión del producto, acepta o rechaza historias y es puente con los interesados.</div>
+          <div class="mini-card"><b>Development Team — Kenyho Irigoin Zbinher</b>Implementación técnica, pruebas unitarias e integración, colaboración en UI/UX y entrega de incrementos por sprint.</div>
+          <div class="mini-card"><b>Development Team — Fabricio Angel Inca Vasquez</b>Implementación técnica, pruebas unitarias e integración, colaboración en UI/UX y entrega de incrementos por sprint.</div>
+        </div>
+      </section>
+
+      <!-- Problema -->
+      <section class="report-section" id="problema" aria-labelledby="problema-title">
+        <p class="eyebrow">II.3 · Identificación del problema (PC 3)</p>
+        <h2 id="problema-title">Diagrama de Ishikawa</h2>
+        <p><strong>Problema central:</strong> dificultad de los usuarios para conseguir un servicio de transporte privado de manera rápida, eficiente y confiable, por factores tecnológicos, operativos y externos.</p>
+        <ul class="checklist" style="margin:.4rem 0 .2rem">
+          <li><span class="ck-pend">!</span> Tiempos de espera bastante largos</li>
+          <li><span class="ck-pend">!</span> Cancelaciones frecuentes, muchas veces sin previo aviso</li>
+          <li><span class="ck-pend">!</span> Frustración y pérdida de confianza del usuario</li>
+          <li><span class="ck-pend">!</span> Menor ingreso para conductores por viajes mal optimizados</li>
+        </ul>
+        <div class="ishikawa" role="img" aria-label="Seis categorías de causas del problema: tecnología, operaciones, usuario, conductor, entorno y negocio">
+          <div class="ish-card"><b>Tecnología</b><ul><li>Matching poco eficiente</li><li>GPS impreciso en zonas densas</li><li>Latencia y desincronización</li></ul></div>
+          <div class="ish-card"><b>Operaciones</b><ul><li>Distribución desigual por zona</li><li>Falta de incentivos en horas valle</li><li>Verificación de conductores lenta</li></ul></div>
+          <div class="ish-card"><b>Usuario</b><ul><li>Ubicación registrada incorrecta</li><li>Preferencias mal configuradas</li><li>Baja alfabetización digital</li></ul></div>
+          <div class="ish-card"><b>Conductor</b><ul><li>Rechazo de rutas largas</li><li>Sin info del destino al aceptar</li><li>Rutas sugeridas deficientes</li></ul></div>
+          <div class="ish-card"><b>Entorno</b><ul><li>Congestión en horas punta</li><li>Baja cobertura móvil</li><li>Regulaciones locales</li></ul></div>
+          <div class="ish-card"><b>Negocio / Políticas</b><ul><li>Tarifas poco competitivas</li><li>Cancelación poco clara</li><li>Incentivos mal diseñados</li></ul></div>
+        </div>
+      </section>
+
+      <!-- Requerimientos -->
+      <section class="report-section" id="requerimientos" aria-labelledby="req-title">
+        <p class="eyebrow">II.4 · Requerimientos del proyecto (PC 3)</p>
+        <h2 id="req-title">Funcionales y no funcionales</h2>
+        <details open>
+          <summary style="cursor:pointer;font-weight:700;color:var(--teal)">Funcionales · F1–F10</summary>
+          <div class="table-wrap" style="margin-top:.5rem">
+            <table class="data-table"><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th></tr></thead><tbody id="rf-table"></tbody></table>
+          </div>
+        </details>
+        <details style="margin-top:.6rem">
+          <summary style="cursor:pointer;font-weight:700;color:var(--teal)">No funcionales · NF1–NF10</summary>
+          <div class="table-wrap" style="margin-top:.5rem">
+            <table class="data-table"><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th></tr></thead><tbody id="rnf-table"></tbody></table>
+          </div>
+        </details>
+      </section>
+
+      <!-- Reglas de negocio -->
+      <section class="report-section" id="reglas" aria-labelledby="rn-title">
+        <p class="eyebrow">II.5 · Reglas de negocio (PC 3)</p>
+        <h2 id="rn-title">RN1–RN10 · Cómo opera GoRide</h2>
+        <div id="rn-list" style="margin-top:.5rem;display:grid;gap:.4rem"></div>
+      </section>
+
+      <!-- Business Model Canvas -->
+      <section class="report-section" id="canvas" aria-labelledby="bmc-title">
+        <p class="eyebrow">III.1 · Business Model Canvas (PC 4)</p>
+        <h2 id="bmc-title">El modelo de negocio en 9 bloques</h2>
+        <div class="bmc" role="img" aria-label="Business Model Canvas de GoRide con nueve bloques">
+          <div class="bmc-cell bmc-socios"><h4>Socios clave</h4><ul><li>Gremios de conductores</li><li>Compañías aseguradoras</li><li>Talleres y mantenimiento</li><li>Pasarelas de pago</li><li>Mapas y geolocalización</li><li>Infraestructura cloud</li></ul></div>
+          <div class="bmc-cell bmc-actividades"><h4>Actividades clave</h4><ul><li>Asignación de viajes en tiempo real</li><li>Procesamiento de pagos</li><li>Verificación de conductores</li><li>Atención al cliente 24/7</li><li>Mantenimiento de la plataforma</li></ul></div>
+          <div class="bmc-cell bmc-recursos"><h4>Recursos clave</h4><ul><li>Aplicación móvil y web</li><li>Sistema de geolocalización</li><li>Base de conductores verificados</li><li>Sistema de pagos</li><li>Cloud y equipo especializado</li></ul></div>
+          <div class="bmc-cell bmc-valores"><h4>Propuestas de valor</h4><ul><li>Transporte seguro y confiable</li><li>Asignación eficiente de conductores</li><li>Tarifas transparentes y flexibles</li><li>Ingresos flexibles para conductores</li><li>Reducción de cancelaciones</li><li>Seguimiento en tiempo real</li></ul></div>
+          <div class="bmc-cell bmc-relaciones"><h4>Relación con clientes</h4><ul><li>Autoservicio digital</li><li>Calificaciones bidireccionales</li><li>Soporte y atención al usuario</li><li>Promociones y descuentos</li><li>Programas de fidelización</li></ul></div>
+          <div class="bmc-cell bmc-canales"><h4>Canales</h4><ul><li>Aplicación GoRide</li><li>Página web (este sitio)</li><li>Publicidad digital (Meta/Google Ads)</li><li>Redes sociales</li><li>Referidos y alianzas</li></ul></div>
+          <div class="bmc-cell bmc-segmentos"><h4>Segmentos de clientes</h4><ul><li>Pasajeros mayores de 18 años</li><li>Conductores independientes</li><li>Empresas y organizaciones (potencial)</li></ul></div>
+          <div class="bmc-cell bmc-costes"><h4>Estructura de costes</h4><ul><li>Desarrollo y mantenimiento de la app</li><li>Infraestructura tecnológica y cloud</li><li>Publicidad y marketing</li><li>Remuneraciones del personal</li><li>Gastos administrativos y legales</li></ul></div>
+          <div class="bmc-cell bmc-ingresos"><h4>Fuentes de ingresos</h4><ul><li>Comisiones por intermediación (principal)</li><li>Tarifas de servicio</li><li>Suscripciones corporativas (futuras)</li><li>Envíos y encomiendas (futuros)</li><li>Cargos por cancelaciones tardías</li></ul></div>
+        </div>
+      </section>
+
+      <!-- Design Thinking -->
+      <section class="report-section" id="design-thinking" aria-labelledby="dt-title">
+        <p class="eyebrow">III.2 · Propuesta con Design Thinking (PC 5)</p>
+        <h2 id="dt-title">Empatizar → Definir → Idear → Prototipar → Testear</h2>
+        <div class="flow" aria-label="Etapas">
+          <span class="flow-step"><strong>1</strong> Empatizar</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step"><strong>2</strong> Definir</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step"><strong>3</strong> Idear</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step"><strong>4</strong> Prototipar</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step"><strong>5</strong> Testear</span>
+        </div>
+
+        <div class="grid-2" style="margin-top:.7rem">
+          <div class="mini-card"><b>Pasajero — mapa de empatía</b><span class="muted">DICE:</span> «Solo quiero llegar rápido y seguro.»<br><span class="muted">PIENSA:</span> ¿Llegará el conductor a tiempo? ¿Puedo confiar en él?<br><span class="muted">HACE:</span> Revisa la app constantemente mientras espera.<br><span class="muted">SIENTE:</span> Ansiedad e incertidumbre ante demora o cancelación.</div>
+          <div class="mini-card"><b>Conductor — mapa de empatía</b><span class="muted">DICE:</span> «Necesito viajes que realmente valgan la pena.»<br><span class="muted">PIENSA:</span> ¿Vale la pena aceptar este viaje tan largo?<br><span class="muted">HACE:</span> Revisa ruta y distancia antes de aceptar.<br><span class="muted">SIENTE:</span> Frustración al no conocer el destino antes de aceptar.</div>
+        </div>
+
+        <h3>Definir</h3>
+        <p class="muted">Los pasajeros urbanos necesitan conseguir transporte confiable rápidamente, porque las esperas largas y cancelaciones generan frustración y pérdida de confianza. Los conductores necesitan información clara del viaje antes de aceptarlo, porque los rechazos y viajes mal optimizados reducen sus ingresos.</p>
+
+        <h3>Idear · GoRide Adaptado (factibilidad × impacto)</h3>
+        <div class="table-wrap">
+          <table class="data-table"><thead><tr><th>Idea</th><th>Factibilidad (1–5)</th><th>Impacto (1–5)</th><th>Total</th></tr></thead><tbody>
+            <tr><td>Apartado dedicado para personas con esta discapacidad (vehículos con rampa)</td><td>4</td><td>5</td><td class="cell-ok">9</td></tr>
+            <tr><td>Canal de comunicación directo (chat / llamada rápida) para coordinar el abordaje</td><td>5</td><td>4</td><td class="cell-ok">9</td></tr>
+            <tr><td>Especificar dimensiones de la silla de ruedas para asegurar compatibilidad</td><td>3</td><td>4</td><td class="cell-warn">7</td></tr>
+          </tbody></table>
+        </div>
+
+        <h3>Prototipar y testear</h3>
+        <p class="muted">Once wireframes de baja fidelidad (este sitio los convierte en pantallas funcionales) evaluados con el protocolo de la PC 10: 86.7 % de éxito, 48.5 s por tarea y SUS 82.5 (simulados).</p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn btn-ghost btn-sm" href="https://www.figma.com/design/qioVavFnpqtwqpybRL7cIq/wireframe-go-ride?node-id=0-1" target="_blank" rel="noopener noreferrer">Ver wireframes en Figma ↗</a>
+          <a class="btn btn-sm" href="dashboard.html">Ver resultados del testeo (solo admin) →</a>
+        </div>
+      </section>
+
+      <!-- Persona -->
+      <section class="report-section" id="persona" aria-labelledby="persona-title">
+        <p class="eyebrow">III.5 · User Personas (PC 7)</p>
+        <h2 id="persona-title">Olivia Wilson — 23 años, estudiante de Enfermería</h2>
+        <div class="persona" style="margin-top:.6rem">
+          <div class="persona-photo">
+            <div class="persona-avatar" aria-hidden="true">OW</div>
+            <strong>Olivia Wilson</strong>
+            <span class="small">Estudiante de Enfermería</span>
+            <span class="small" style="color:#5B3A8C">«Disfruto de los paseos, conocer lugares y salir con amigos»</span>
+            <div class="small" style="text-align:left;background:#D9C7F2;border-radius:10px;padding:.5rem .6rem;width:100%;margin-top:.3rem"><strong>Edad:</strong> 23 · <strong>Sexo:</strong> Mujer<br><strong>Estudios:</strong> Enfermería<br><strong>Ubicación:</strong> Perú, Lima<br><strong>Estado civil:</strong> Soltera</div>
+          </div>
+          <div class="persona-block"><h4>Biografía</h4>Olivia tiene 23 años y estudia Enfermería en Lima. Se moviliza constantemente entre su universidad, sus prácticas y otros lugares de la ciudad. Utiliza aplicaciones de transporte privado varias veces por semana porque valora la comodidad, seguridad y rapidez.</div>
+          <div class="persona-block"><h4>Objetivos</h4><ul><li>Llegar puntualmente a clases y prácticas</li><li>Trasladarse de manera segura</li><li>Encontrar conductores disponibles rápidamente</li><li>Conocer la tarifa antes de solicitar un viaje</li></ul></div>
+          <div class="persona-block"><h4>Frustraciones</h4><ul><li>Cancelaciones inesperadas</li><li>Tiempos de espera prolongados</li><li>Precios que aumentan en horas punta</li><li>Información poco clara del conductor y del recorrido</li></ul></div>
+          <div class="persona-block"><h4>Personalidad</h4><span class="small">Introvertida ————●———— Extrovertida</span><br><span class="small">Pensativa ————●———— Emocional</span><br><span class="small">Poco observadora ————●———— Intuitiva</span></div>
+          <div class="persona-block"><h4>Intereses y dispositivos</h4>Viajar y conocer lugares nuevos · Salir con amigos · Explorar la ciudad · Usar apps de movilidad<br><span class="small" style="display:block;margin-top:.35rem">📱 Smartphone principal · 💻 Laptop ocasional</span></div>
+        </div>
+        <p class="small muted" style="margin-top:.5rem">Escenario (User Scenarios, PC 7): Olivia viaja de su centro de prácticas a la universidad el viernes a las 5:30 p. m.; GoRide le muestra tarifa, ETA y seguimiento hasta llegar a salvo.</p>
+      </section>
+
+      <!-- User Stories -->
+      <section class="report-section" id="stories" aria-labelledby="stories-title">
+        <p class="eyebrow">III.7 · User Stories (PC 7) → conectadas con este sitio</p>
+        <h2 id="stories-title">Historias de usuario</h2>
+        <div id="stories-list" style="margin-top:.5rem"></div>
+      </section>
+
+      <!-- Flujo -->
+      <section class="report-section" id="flujo" aria-labelledby="flow-title">
+        <p class="eyebrow">III.6 · User Scenarios (PC 7) · flujo operativo</p>
+        <h2 id="flow-title">Flujo del pasajero y del conductor</h2>
+        <h3>Pasajero</h3>
+        <div class="flow" role="img" aria-label="Pasajero: planificar origen y destino, ver tarifa, confirmar, esperar al conductor con seguimiento, pagar y calificar">
+          <span class="flow-step">1 · Planificar origen/destino</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step">2 · Tarifa estimada y confirmación</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step">3 · Esperar al conductor con seguimiento</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step">4 · Viajar con datos y placa visibles</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step">5 · Pagar y calificar</span>
+        </div>
+        <h3>Conductor</h3>
+        <div class="flow" role="img" aria-label="Conductor: recibir solicitud con destino visible, analizar precio y ruta, aceptar o rechazar, recoger al pasajero y completar el viaje">
+          <span class="flow-step">1 · Recibir solicitud con destino visible</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step">2 · Analizar precio, distancia y ganancia</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step">3 · Aceptar o rechazar</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step">4 · Recoger al pasajero (tolerancia 5 min, RN4)</span><span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-step">5 · Completar y cobrar</span>
+        </div>
+        <p class="small muted" style="margin-top:.5rem">Prueba el flujo completo en esta web: <a class="link" href="inicio.html">inicio del pasajero</a> → <a class="link" href="viaje-configurar.html">configurar</a> → <a class="link" href="viaje-confirmar.html">confirmar</a> → <a class="link" href="panel-conductor.html">panel del conductor</a>.</p>
+      </section>
+
+      <!-- Accesibilidad -->
+      <section class="report-section" id="accesibilidad" aria-labelledby="a11y-title">
+        <p class="eyebrow">3.10 · Requisitos para personas con discapacidad · PC 8 / PC 13</p>
+        <h2 id="a11y-title">GoRide Adaptado</h2>
+        <p><strong>Objetivo:</strong> diseñar e integrar la categoría «GoRide Adaptado» en 3 meses e incrementar 10 % la tasa de viajes completados por personas con discapacidad física o motriz.</p>
+        <div class="grid-3" style="margin:.5rem 0">
+          <div class="mini-card"><b>Mes 1 · Análisis y diseño</b>Identificar necesidades de accesibilidad y diseñar las interfaces.</div>
+          <div class="mini-card"><b>Mes 2 · Desarrollo</b>Categoría en la app, registro de necesidades del pasajero y canal de chat/llamada.</div>
+          <div class="mini-card"><b>Mes 3 · Pruebas y validación</b>Pruebas de usabilidad con personas con discapacidad y verificación de vehículos.</div>
+        </div>
+        <ul class="checklist">
+          <li><span class="ck-ok">✓</span> Selección de <strong>GoRide Adaptado</strong> al solicitar el viaje</li>
+          <li><span class="ck-ok">✓</span> Tipo de dispositivo y dimensiones (largo × ancho) de la silla de ruedas</li>
+          <li><span class="ck-ok">✓</span> Rampa / asistencia del conductor y canal directo con él</li>
+          <li><span class="ck-ok">✓</span> Asignación solo a vehículos adaptados (María Fernández · DEF-456 en la demo)</li>
+        </ul>
+        <p class="muted" style="margin:.4rem 0 .6rem">Este sitio materializa la propuesta: el servicio adaptado está disponible en el formulario y en el registro de conductores. <a class="link" href="inicio.html">Probar GoRide Adaptado →</a></p>
+        <p class="eyebrow" style="margin-top:.4rem">Accesibilidad de este sitio (PC 13)</p>
+        <ul class="checklist">
+          <li><span class="ck-ok">✓</span> Enlace «Saltar al contenido» y navegación completa por teclado</li>
+          <li><span class="ck-ok">✓</span> Alto contraste (botón superior o barra flotante) y tamaño de texto A−/A+</li>
+          <li><span class="ck-ok">✓</span> Etiquetas y roles ARIA, mensajes con <code>aria-live</code>, foco visible</li>
+          <li><span class="ck-ok">✓</span> Gráficas con <code>role="img"</code> + tablas equivalentes para lectores de pantalla</li>
+        </ul>
+      </section>
+
+      <!-- Tecnología web -->
+      <section class="report-section" id="tecnologia" aria-labelledby="tech-title">
+        <p class="eyebrow">IV · TECNOLOGÍA WEB (PC 9–13)</p>
+        <h2 id="tech-title">Del wireframe al navegador</h2>
+        <p class="muted">El informe documenta el proceso: prototipado en Figma (PC 9), testeo con métricas (PC 10), pantallas en el navegador (PC 11), dashboards y landing (PC 12) y evidencias de responsividad y accesibilidad (PC 13). Este sitio es la materialización navegable de esas 11 pantallas más el dashboard de evaluación:</p>
+        <div class="grid-3" id="screens-map" style="margin:.6rem 0"></div>
+        <p class="small muted">Stack del sitio: HTML5 + CSS3 (responsive, sin frameworks) + JavaScript vanilla + Node.js (API REST sin dependencias) + SQLite real vía <code>node:sqlite</code> (<code>backend/data/goride.db</code>) · Gráficas SVG generadas en cliente · Mapa SVG de Lima + Google Maps embebido opcional · 3 roles: pasajero, conductor y administrador (RN1).</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/proyecto.js?v=13"></script>
+</body>
+</html>

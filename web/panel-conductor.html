@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Panel del conductor</title>
+<meta name="description" content="Gestiona tu disponibilidad, revisa solicitudes entrantes con destino y ganancia visibles, y sigue tu desempeño.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active="panel"></header>
+
+<main id="main" class="page">
+  <div class="page-head">
+    <p class="eyebrow">Panel del conductor · F2 · RN1 · RN2 · RN10</p>
+    <h1>Hola, <span id="driver-name">conductor</span></h1>
+    <p>Solicitudes <strong>reales y en tiempo real</strong>: verás cada viaje en cuanto un pasajero lo confirme. Destino, distancia y ganancia siempre visibles (mejora propuesta en PC 10).</p>
+  </div>
+
+  <div id="verification-pending" role="status" style="max-width:1120px;margin:0 auto 1rem;padding:0 1.25rem" hidden>
+    <div class="form-error-banner" style="display:flex;gap:.6rem;align-items:flex-start;background:#FFF3CD;border:1px solid #E7D08A;color:#7A5B00;margin:0">
+      <strong>⚠ Cuenta en revisión (RN1).</strong><span>Tu registro está pendiente de aprobación por el <strong>administrador</strong>. No recibirás solicitudes ni podrás ponerte en línea hasta ser aprobado.</span>
+    </div>
+  </div>
+
+  <div class="app-grid">
+    <!-- Columna izquierda: estado + desempeño -->
+    <section class="stack" aria-label="Estado y desempeño">
+      <div class="card-block">
+        <div class="row" style="flex-wrap:wrap;gap:1rem">
+          <div>
+            <p class="eyebrow" style="margin-bottom:.15rem">Estado</p>
+            <p style="font-size:1.3rem;font-weight:800" id="availability-label">Disponible</p>
+            <p class="small muted" id="availability-note">Recibirás solicitudes en tu zona.</p>
+          </div>
+          <button class="switch" id="availability-toggle" type="button" role="switch" aria-checked="true" aria-label="Cambiar disponibilidad"></button>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <p class="eyebrow">Verificación (RN1)</p>
+        <ul class="checklist" id="verification-list">
+          <li class="muted small">Cargando estado…</li>
+        </ul>
+        <p class="small muted" style="margin-top:.6rem">Promedio últimos 30 días: <strong class="rating">★ 4.8</strong> — por encima del mínimo de 4.2 (RN10).</p>
+      </div>
+
+      <div class="card-block">
+        <p class="eyebrow">Resumen de hoy</p>
+        <div class="kpis" style="margin-bottom:.8rem">
+          <div><b id="k-today-trips">—</b><span>viajes hoy</span></div>
+          <div><b id="k-today-earn">—</b><span>ganancia hoy</span></div>
+          <div><b>92%</b><span>tasa de aceptación</span></div>
+        </div>
+        <p class="eyebrow">Ganancias · últimos 7 días</p>
+        <div id="week-chart" style="margin-top:.35rem"></div>
+        <div class="row" style="margin-top:.6rem">
+          <span class="muted small">Total semana: <strong id="k-week-total">—</strong></span>
+          <span class="muted small">Promedio: <strong id="k-week-avg">—</strong>/día</span>
+        </div>
+        <a class="btn btn-ghost btn-block" href="historial.html" style="margin-top:.7rem;text-align:center;text-decoration:none">Ver historial de viajes →</a>
+      </div>
+    </section>
+
+    <!-- Columna derecha: solicitudes REALES en tiempo real -->
+    <section aria-label="Solicitudes entrantes" class="stack">
+      <div class="request-card" id="incoming-card" hidden>
+        <div class="row">
+          <b style="font-size:1.1rem">Nueva solicitud <span class="badge badge-info" id="req-count">1</span></b>
+          <span class="muted small" id="req-live-badge" style="display:inline-flex;align-items:center;gap:.35rem"><span style="width:9px;height:9px;border-radius:50%;background:#C0392B;display:inline-block;animation:blink 1.1s infinite"></span>En vivo</span>
+        </div>
+        <div class="timerbar" role="progressbar" aria-label="Tiempo para responder"><span id="request-timer"></span></div>
+        <p class="small muted" id="request-countdown">—</p>
+
+        <div class="dest">
+          <span class="small muted">Pasajero (visible antes de aceptar)</span><br>
+          <strong id="req-passenger" style="font-size:1.05rem">—</strong>
+          <span class="badge badge-ok" style="margin-left:.4rem">✓ Verificado</span>
+        </div>
+        <div class="dest">
+          <span class="small muted">Destino</span><br>
+          <strong id="req-dest" style="font-size:1.05rem">—</strong>
+          <div class="small muted" id="req-dest-addr" style="margin-top:.15rem">—</div>
+        </div>
+
+        <div class="row" style="margin:.3rem 0">
+          <div><span class="small muted">Recojo</span><br><b id="req-pickup">—</b></div>
+          <div><span class="small muted">Viaje</span><br><b id="req-trip">—</b></div>
+          <div style="text-align:right"><span class="small muted">Ganancia</span><br><b id="req-fare" style="font-size:1.35rem;color:var(--teal)">—</b></div>
+        </div>
+        <p class="small muted"><span class="badge badge-warn" id="req-surge">—</span> · Zona habilitada (RN9) · <span class="badge badge-teal" id="req-service">Estándar</span></p>
+
+        <div class="row" style="gap:.6rem;margin-top:.7rem">
+          <button class="btn" type="button" id="btn-offer" style="flex:1">Cambiar oferta</button>
+          <button class="btn bad" type="button" id="btn-reject" style="flex:1;background:transparent;border:2px solid var(--warn);color:var(--warn);border-radius:12px;min-height:48px;font-weight:600;cursor:pointer">Rechazar</button>
+          <button class="btn ok" type="button" id="btn-accept" style="flex:1">Aceptar viaje</button>
+        </div>
+        <p class="msg" id="driver-msg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card-block" id="empty-requests" style="text-align:center;padding:2rem 1.2rem">
+        <div style="width:54px;height:54px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--teal);margin:0 auto;animation:spin 1.1s linear infinite" aria-hidden="true"></div>
+        <h2 style="font-size:1.15rem;margin:.8rem 0 .2rem;max-width:none">Esperando solicitudes…</h2>
+        <p class="muted small">El viaje aparecerá aquí en tiempo real cuando un pasajero lo confirme.</p>
+        <p class="small muted" style="margin-top:.4rem">Actualizado <span id="live-updated">hace 0 s</span></p>
+      </div>
+
+      <div class="card-block" id="accepted-card" hidden>
+        <p class="eyebrow" style="color:#0B6B3A">Viaje aceptado</p>
+        <h2 style="font-size:1.3rem;max-width:none">Dirígete al punto de recojo</h2>
+        <div class="dest" style="background:#DFF5E9"><span class="small muted">Pasajero</span><br><b id="accepted-passenger">—</b><br><span class="small muted" id="accepted-route">—</span></div>
+        <ul class="checklist" style="margin:.5rem 0">
+          <li><span class="ck-ok">1.</span> Contacto con el pasajero disponible en los detalles</li>
+          <li><span class="ck-ok">2.</span> Recógelo en el punto señalado (tolerancia 5 min, RN4)</li>
+          <li><span class="ck-ok">3.</span> Sigue la ruta sugerida o tu navegador de preferencia</li>
+        </ul>
+        <div class="row" style="gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-ghost" type="button" id="accepted-contact">Contactar al pasajero</button>
+          <button class="btn" type="button" id="accepted-complete">Completar viaje</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Modal: cambiar oferta -->
+<div class="modal-overlay" id="offer-modal" role="dialog" aria-modal="true" aria-labelledby="offer-title">
+  <div class="modal" tabindex="-1">
+    <h3 id="offer-title">Cambiar oferta</h3>
+    <p class="muted small">El pasajero verá tu propuesta dentro del viaje antes de aceptarla o rechazarla. El monto propuesto queda registrado en el viaje.</p>
+    <label class="field-label" for="offer-price">Monto propuesto (S/)</label>
+    <input class="input" type="number" id="offer-price" min="5" max="500" step="0.50" inputmode="decimal" required>
+    <label class="field-label" for="offer-msg" style="margin-top:.6rem">Mensaje para el pasajero (opcional)</label>
+    <textarea class="input" id="offer-msg" rows="2" maxlength="140" placeholder="Ej.: con ese precio incluyo el peaje"></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button>
+      <button type="button" class="btn" id="send-offer">Enviar oferta al pasajero</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/charts.js?v=13"></script>
+<script src="js/panel-conductor.js?v=13"></script>
+</body>
+</html>

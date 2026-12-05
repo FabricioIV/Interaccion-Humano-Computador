@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Registro de conductor</title>
+<meta name="description" content="Únete a GoRide como conductor: registra tus datos, vehículo y documentos. Verificación obligatoria antes de recibir solicitudes (RN1).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active="panel"></header>
+
+<main id="main" class="page">
+  <div class="page-head">
+    <p class="eyebrow">F2 · Perfil de conductor — RN1</p>
+    <h1>Registro de conductor</h1>
+    <p>Completa tus datos personales, información del vehículo y documentación requerida. <strong>Solo podrás recibir solicitudes después de aprobar la verificación</strong> (RN1).</p>
+  </div>
+
+  <div class="app-grid cols-7-5" style="align-items:start">
+    <section class="card-block" aria-labelledby="reg-cond-title">
+      <h2 id="reg-cond-title" class="sr-only">Formulario de registro de conductor</h2>
+      <div class="form-error-banner" id="regc-error" role="alert"></div>
+
+      <form id="driver-form" novalidate>
+        <h3 style="font-size:1rem;margin-bottom:.5rem">1 · Datos personales</h3>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="nombres">Nombres *</label>
+            <input class="input" id="nombres" name="nombres" required maxlength="60" autocomplete="given-name" placeholder="José" aria-describedby="nombres-error" pattern="[A-Za-záéíóúüñÁÉÍÓÚÜÑ][A-Za-záéíóúüñÁÉÍÓÚÜÑ .'\-]{1,59}">
+            <p class="field-error" id="nombres-error">Nombres: solo letras y espacios.</p>
+          </div>
+          <div>
+            <label class="field-label" for="apellidos">Apellidos *</label>
+            <input class="input" id="apellidos" name="apellidos" required maxlength="60" autocomplete="family-name" placeholder="López Ramírez" aria-describedby="apellidos-error" pattern="[A-Za-záéíóúüñÁÉÍÓÚÜÑ][A-Za-záéíóúüñÁÉÍÓÚÜÑ .'\-]{1,59}">
+            <p class="field-error" id="apellidos-error">Apellidos: solo letras y espacios.</p>
+          </div>
+          <div class="full">
+            <label class="field-label" for="email">Correo electrónico *</label>
+            <input class="input" type="email" id="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="conductor@correo.com" aria-describedby="email-error">
+            <p class="field-error" id="email-error">Correo inválido. Formato: nombre@correo.com</p>
+          </div>
+          <div>
+            <label class="field-label" for="telefono">Teléfono *</label>
+            <input class="input" type="tel" id="telefono" name="telefono" required maxlength="20" autocomplete="tel" placeholder="+51 912 345 678" aria-describedby="telefono-error">
+            <p class="field-error" id="telefono-error">Formato: +51 9XXXXXXXX (9 dígitos, empieza con 9).</p>
+          </div>
+          <div>
+            <label class="field-label" for="password">Contraseña *</label>
+            <input class="input" type="password" id="password" name="password" required minlength="8" autocomplete="new-password" placeholder="Mín. 8 caracteres, con letra y número" aria-describedby="password-error">
+            <p class="field-error" id="password-error">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+          </div>
+          <div>
+            <label class="field-label" for="password2">Repite la contraseña *</label>
+            <input class="input" type="password" id="password2" name="password2" required minlength="8" autocomplete="new-password" placeholder="Repite la contraseña" aria-describedby="password2-error">
+            <p class="field-error" id="password2-error">Las contraseñas no coinciden.</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:1.1rem 0 .5rem">2 · Vehículo</h3>
+        <div class="form-grid">
+          <div class="full">
+            <label class="field-label" for="carro">Vehículo (marca, modelo y color) *</label>
+            <input class="input" id="carro" name="carro" required maxlength="60" placeholder="Ej. Toyota Yaris · Gris 2019">
+          </div>
+          <div>
+            <label class="field-label" for="placa">Placa *</label>
+            <input class="input" id="placa" name="placa" required maxlength="7" placeholder="ABC-123" style="text-transform:uppercase" aria-describedby="placa-error" pattern="[A-Za-z]{3}-?\d{3}">
+            <p class="field-error" id="placa-error">Formato ABC-123 (3 letras, guion, 3 números).</p>
+          </div>
+          <div>
+            <label class="field-label" for="licencia">N° de licencia de conducir *</label>
+            <input class="input" id="licencia" name="licencia" required maxlength="12" placeholder="Q06543217" aria-describedby="licencia-hint licencia-error">
+            <p class="field-hint" id="licencia-hint">6–12 caracteres alfanuméricos, tal como aparece en la licencia.</p>
+            <p class="field-error" id="licencia-error">Formato: 6–12 caracteres alfanuméricos (ej. Q06543217).</p>
+          </div>
+        </div>
+        <label class="check" for="adaptado" style="margin-top:.5rem">
+          <input type="checkbox" id="adaptado">
+          <span>Cuento con <strong>vehículo adaptado</strong> (rampa o plataforma elevadora y espacio para silla de ruedas). Quiero recibir viajes de <strong>GoRide Adaptado</strong> (3.10).</span>
+        </label>
+
+        <h3 style="font-size:1rem;margin:1.1rem 0 .5rem">3 · Documentación</h3>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="doc-licencia">Licencia de conducir (vigencia mín. 6 meses) *</label>
+            <input class="input" type="file" id="doc-licencia" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="doc-note">
+          </div>
+          <div>
+            <label class="field-label" for="doc-soat">SOAT vigente *</label>
+            <input class="input" type="file" id="doc-soat" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+          <div class="full">
+            <label class="field-label" for="doc-vehiculo">Tarjeta de propiedad / documentación vehicular</label>
+            <input class="input" type="file" id="doc-vehiculo" accept=".pdf,.jpg,.jpeg,.png">
+            <p class="field-hint" id="doc-note">Demostración: los archivos no se envían a ningún servidor; solo se valida su selección.</p>
+          </div>
+        </div>
+
+        <label class="check" for="terms" style="margin-top:.6rem">
+          <input type="checkbox" id="terms" required>
+          <span>Declaro que la información y los documentos son verídicos y autorizo su verificación (RN1 · NF4). *</span>
+        </label>
+
+        <button class="btn btn-block" type="submit" id="regc-submit" style="margin-top:.7rem">Enviar registro para verificación</button>
+      </form>
+    </section>
+
+    <aside class="stack" aria-label="Qué pasa después del registro">
+      <div class="card-block">
+        <p class="eyebrow">Verificación (RN1)</p>
+        <h2 style="font-size:1.25rem">¿Qué pasa después?</h2>
+        <ol style="margin:.6rem 0 0;padding-left:1.2rem;display:grid;gap:.45rem;font-size:.92rem">
+          <li><strong>Envías tus datos.</strong> Tu registro queda en estado «pendiente» hasta que un administrador lo apruebe (panel Admin · RN1).</li>
+          <li><strong>Verificamos.</strong> Identidad, licencia vigente y documentación vehicular (24–72 h hábiles).</li>
+          <li><strong>Recibes tu confirmación.</strong> Tu cuenta pasa a «verificado» y ya puedes conectarte.</li>
+          <li><strong>Recibes solicitudes.</strong> Ves destino, distancia y ganancia antes de aceptar (mejora propuesta en PC 10).</li>
+        </ol>
+      </div>
+      <div class="card-block">
+        <p class="eyebrow">Beneficios</p>
+        <ul class="checklist">
+          <li><span class="ck-ok">✓</span> Horarios flexibles, tú decides cuándo conectarte</li>
+          <li><span class="ck-ok">✓</span> Incentivos por zonas y horas valle (RN8)</li>
+          <li><span class="ck-ok">✓</span> Bonificaciones por metas de viajes cumplidas</li>
+          <li><span class="ck-ok">✓</span> Soporte 24/7 y seguro GoRide para cada viaje</li>
+        </ul>
+      </div>
+      <div class="card-block">
+        <p class="eyebrow">Calidad del servicio (RN10)</p>
+        <p class="muted small">Los conductores con promedio &lt; 4.2 durante 30 días pasan a evaluación de desempeño y pueden ser suspendidos temporalmente.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/validate.js?v=13"></script>
+<script src="js/registro-conductor.js?v=13"></script>
+</body>
+</html>

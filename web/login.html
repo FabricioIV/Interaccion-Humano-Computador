@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Inicio de sesión</title>
+<meta name="description" content="Accede a GoRide como pasajero o conductor: solicita viajes, revisa tus recibos y gestiona tu disponibilidad.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active=""></header>
+
+<main id="main" class="page">
+  <div class="app-grid cols-7-5" style="align-items:stretch">
+    <section class="card-block" aria-labelledby="login-title" style="display:flex;flex-direction:column;justify-content:center">
+      <p class="eyebrow">Acceso a la plataforma</p>
+      <h1 id="login-title" style="font-size:1.9rem;letter-spacing:-.02em;margin-bottom:.25rem">Inicio de sesión</h1>
+      <p class="muted" style="margin-bottom:1.2rem">Acceso de pasajero y conductor. ¿Primera vez? <a class="link" href="registro.html">Crea tu cuenta</a>.</p>
+
+      <div class="form-error-banner" id="login-error" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-grid">
+          <div class="full">
+            <label class="field-label" for="email">Correo electrónico</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="nombre@correo.com" required aria-describedby="email-hint">
+          </div>
+          <div class="full">
+            <label class="field-label" for="password">Contraseña</label>
+            <div class="input-wrap">
+              <input class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required minlength="6">
+              <button type="button" class="toggle-pass" id="toggle-pass" aria-label="Mostrar u ocultar contraseña" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-block" type="submit" id="login-submit" style="margin-top:1rem">Iniciar sesión</button>
+      </form>
+
+      <div style="display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;flex-wrap:wrap;font-size:.9rem">
+        <button class="link" type="button" id="forgot-link" style="background:none;border:0;cursor:pointer;padding:.2rem 0">¿Olvidaste tu contraseña?</button>
+        <span class="muted">¿Eres conductor? <a class="link" href="registro-conductor.html">Regístrate aquí</a></span>
+      </div>
+
+      <div class="demo-box" style="margin-top:1.2rem" role="note" aria-label="Cuentas de demostración">
+        <strong>Cuentas de demostración (clic para autocompletar)</strong><br>
+        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:.45rem" data-demo="pasajero@goride.com">Pasajero · <code>pasajero@goride.com</code></button>
+        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:.35rem" data-demo="conductor@goride.com">Conductor · <code>conductor@goride.com</code></button>
+        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:.35rem" data-demo="admin@goride.com">Administrador · <code>admin@goride.com</code></button>
+        <div class="small muted" style="margin-top:.35rem">Contraseña para todas: <code>goride123</code></div>
+      </div>
+    </section>
+
+    <aside class="deep" aria-label="GoRide en cifras" style="border-radius:16px;padding:2rem;display:flex;flex-direction:column;justify-content:center;gap:1.1rem">
+      <p class="eyebrow" style="color:var(--mint)">GoRide · Lima</p>
+      <h2 style="color:var(--on-deep);max-width:none;font-size:clamp(1.6rem,2.6vw,2.3rem)">Pide tu viaje y sabe <em>quién llega, cuándo y cuánto cuesta</em>.</h2>
+      <p style="color:#A9C9C4;max-width:34rem">Conductores verificados (RN1), asignación en menos de 10 segundos (F4) y tarifa transparente antes de confirmar (RN5).</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:.6rem;color:var(--on-deep)">
+        <li><strong>&lt; 10 s</strong> — asignación promedio de conductor (F4, meta)</li>
+        <li><strong>82.5 / 100</strong> — satisfacción SUS en el estudio simulado (PC 10)</li>
+        <li><strong>4.9 ★</strong> — José López, tu conductor asignado en la demo</li>
+        <li><strong>100 %</strong> — conductores con identidad y documentos verificados</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Modal: recuperar contraseña -->
+<div class="modal-overlay" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title" aria-hidden="true">
+  <div class="modal" tabindex="-1">
+    <h3 id="forgot-title">Recuperar contraseña</h3>
+    <p class="muted small">Te enviaremos un enlace de restablecimiento al correo registrado.</p>
+    <form id="forgot-form">
+      <label class="field-label" for="forgot-email">Correo electrónico</label>
+      <input class="input" type="email" id="forgot-email" required placeholder="nombre@correo.com" autocomplete="email">
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost btn" data-close-modal>Cancelar</button>
+        <button type="submit" class="btn">Enviar enlace</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/login.js?v=13"></script>
+</body>
+</html>

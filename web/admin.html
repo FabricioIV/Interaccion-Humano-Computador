@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Panel de administración</title>
+<meta name="description" content="Administración de GoRide: verificación de conductores (RN1), usuarios, viajes y comisiones. Acceso exclusivo para administradores.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2343'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active="admin"></header>
+
+<main id="main" class="page">
+  <div class="page-head">
+    <p class="eyebrow">Panel de administración · Acceso exclusivo</p>
+    <h1>Administración GoRide</h1>
+    <p>Verifica conductores (RN1), supervisa usuarios y viajes, y sigue las comisiones de la plataforma. Los datos provienen de la base SQLite. <button class="btn btn-ghost btn-sm" type="button" id="export-csv" style="margin-left:.4rem">Descargar CSV ↓</button></p>
+  </div>
+
+  <div style="max-width:1120px;margin:0 auto;padding:0 1.25rem">
+
+    <!-- KPIs (Bootstrap .row / .col) -->
+    <div class="row g-3 g-xl-4 mb-3" id="admin-kpis" aria-label="Indicadores globales"></div>
+
+    <!-- Gráficas (Bootstrap .row / .col-lg-6) -->
+    <div class="row g-3 mb-3">
+      <figure class="chart-card col-12 col-lg-6" style="margin:0">
+        <h3>Viajes · últimos 14 días</h3>
+        <p class="chart-sub">Volumen diario de solicitudes registradas</p>
+        <div id="chart-daily-trips"></div>
+      </figure>
+      <figure class="chart-card col-12 col-lg-6" style="margin:0">
+        <h3>Ingresos por día (S/)</h3>
+        <p class="chart-sub">Facturación bruta de viajes completados</p>
+        <div id="chart-daily-revenue"></div>
+      </figure>
+      <figure class="chart-card col-12 col-md-6 col-lg-4" style="margin:0">
+        <h3>Estado de los viajes</h3>
+        <p class="chart-sub">Distribución global de solicitudes</p>
+        <div id="chart-trip-status" style="display:flex;justify-content:center"></div>
+      </figure>
+      <div class="chart-card col-12 col-md-6 col-lg-8">
+        <h3>¿Qué hace el administrador?</h3>
+        <ul class="checklist" style="margin-top:.4rem">
+          <li><span class="ck-ok">1.</span> <strong>Aprueba o rechaza conductores</strong> — sin aprobación no pueden recibir viajes (RN1).</li>
+          <li><span class="ck-ok">2.</span> <strong>Supervisa usuarios</strong> y viajes en tiempo real.</li>
+          <li><span class="ck-ok">3.</span> <strong>Controla comisiones</strong>: GoRide retiene el 20 % de cada viaje completado.</li>
+          <li><span class="ck-ok">4.</span> <strong>Cuida la calidad (RN10)</strong>: rating medio y reporte de incidencias.</li>
+        </ul>
+        <a class="link" href="dashboard.html" style="display:inline-block;margin-top:.5rem">Ver dashboard de usabilidad (PC 10) →</a>
+      </div>
+    </div>
+
+    <!-- Verificación de conductores -->
+    <h2 style="font-size:1.35rem;margin:1.4rem 0 .6rem;max-width:none">Verificación de conductores <span class="badge badge-warn" id="pending-count">0 pendientes</span></h2>
+    <div class="table-wrap">
+      <table class="data-table" id="drivers-table">
+        <thead><tr><th>Conductor</th><th>Vehículo · Placa</th><th>Registro</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Viajes globales -->
+    <h2 style="font-size:1.35rem;margin:1.4rem 0 .6rem;max-width:none">Últimos viajes de la plataforma</h2>
+    <div class="row" style="margin-bottom:.5rem;gap:.4rem;flex-wrap:wrap" role="group" aria-label="Filtrar viajes por estado">
+      <button class="chip" type="button" data-trip-filter="" aria-pressed="true">Todos</button>
+      <button class="chip" type="button" data-trip-filter="aceptada" aria-pressed="false">Aceptadas</button>
+      <button class="chip" type="button" data-trip-filter="buscando" aria-pressed="false">En búsqueda</button>
+      <button class="chip" type="button" data-trip-filter="completado" aria-pressed="false">Completados</button>
+      <button class="chip" type="button" data-trip-filter="cancelado" aria-pressed="false">Cancelados</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="trips-table">
+        <thead><tr><th>ID</th><th>Pasajero</th><th>Ruta</th><th>Servicio</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Usuarios -->
+    <h2 style="font-size:1.35rem;margin:1.4rem 0 .6rem;max-width:none">Usuarios registrados</h2>
+    <div class="row" style="margin-bottom:.5rem;gap:.5rem;flex-wrap:wrap">
+      <div role="group" aria-label="Filtrar por rol" style="display:flex;gap:.4rem;flex-wrap:wrap">
+        <button class="chip" type="button" data-role-filter="" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-role-filter="pasajero" aria-pressed="false">Pasajeros</button>
+        <button class="chip" type="button" data-role-filter="conductor" aria-pressed="false">Conductores</button>
+        <button class="chip" type="button" data-role-filter="admin" aria-pressed="false">Administradores</button>
+      </div>
+      <label class="sr-only" for="user-search">Buscar usuario</label>
+      <input class="input" id="user-search" placeholder="Buscar por nombre o correo…" style="max-width:280px;min-height:42px">
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="users-table">
+        <thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Rol</th><th>Viajes</th><th>Registro</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <p class="small muted" style="margin:1rem 0 2rem">Los importes provienen de la base de datos SQLite (backend/data/goride.db). Comisión GoRide = 20 % del GMV completado.</p>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/charts.js?v=13"></script>
+<script src="js/admin.js?v=13"></script>
+</body>
+</html>

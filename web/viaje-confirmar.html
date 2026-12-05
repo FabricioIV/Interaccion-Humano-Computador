@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Confirmar viaje</title>
+<meta name="description" content="Revisa el resumen de tu viaje, el desglose de tarifa y el método de pago antes de confirmar la solicitud.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active="viajar"></header>
+
+<main id="main" class="page">
+  <nav class="stepper" data-current="confirmar" aria-label="Progreso del viaje"></nav>
+  <div class="page-head" style="padding-top:.25rem">
+    <p class="eyebrow">Paso 2 de 5 · Revisión antes de confirmar</p>
+    <h1>Confirma tu viaje</h1>
+    <p>Verifica origen, destino, servicio y método de pago. El precio mostrado es el que pagarás (RN5).</p>
+  </div>
+
+  <div class="app-grid">
+    <section class="card-block stack" aria-labelledby="sum-title">
+      <h2 id="sum-title" style="font-size:1.25rem">Resumen del trayecto</h2>
+      <div class="receipt" aria-label="Detalle del viaje">
+        <div class="receipt-row"><span>Origen</span><b style="text-align:right" id="r-origin">—</b></div>
+        <div class="receipt-row"><span>Destino</span><b style="text-align:right" id="r-dest">—</b></div>
+        <div class="receipt-row"><span>Tipo de servicio</span><b id="r-service">Estándar</b></div>
+        <div class="receipt-row"><span>Distancia</span><b id="r-distance">— km</b></div>
+        <div class="receipt-row"><span>Duración estimada</span><b id="r-duration">— min</b></div>
+        <div class="receipt-row"><span>Tarifa base</span><b>S/ 4.50</b></div>
+        <div class="receipt-row"><span>Distancia (<span id="r-km">—</span> km × S/ 1.85)</span><b id="r-distance-fare">S/ —</b></div>
+        <div class="receipt-row"><span>Tarifa de servicio</span><b>S/ 1.50</b></div>
+        <div class="receipt-row"><span>Demanda (tope ×2.5)</span><b id="r-surge">×1.0</b></div>
+        <div class="receipt-total"><span>Total estimado</span><span id="r-total">S/ —</span></div>
+      </div>
+      <p class="small muted">Precio ilustrativo sujeto a las condiciones del servicio. Si cancelas dentro de los 3 minutos de tolerancia no hay cargo; pasado ese plazo se aplica tarifa fija (RN3).</p>
+
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="field-label" style="margin-bottom:.35rem">Método de pago</legend>
+        <div class="stack" id="payment-options" style="gap:.5rem">
+          <label class="check" style="border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;cursor:pointer"><input type="radio" name="payment" value="efectivo" checked><span>💵 Efectivo — paga al conductor al llegar</span></label>
+          <label class="check" style="border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;cursor:pointer"><input type="radio" name="payment" value="tarjeta"><span>💳 Tarjeta ···· 4242 — cargo al finalizar (RN7)</span></label>
+          <label class="check" style="border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;cursor:pointer"><input type="radio" name="payment" value="yape"><span>📱 Yape / Plin — cargo inmediato con QR</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="adaptado-fieldset" class="card-block" style="background:var(--bg);padding:.9rem 1rem" hidden>
+        <legend class="field-label" style="padding:0 .4rem;color:var(--teal);font-weight:700">♿ GoRide Adaptado · Datos de asistencia</legend>
+        <div class="form-grid" style="margin-top:.4rem">
+          <div class="full">
+            <label class="field-label" for="dispositivo">Dispositivo de asistencia</label>
+            <select class="input" id="dispositivo">
+              <option>Silla de ruedas manual</option>
+              <option>Silla de ruedas eléctrica</option>
+              <option>Andador / muleta</option>
+              <option>Otro dispositivo</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="largo">Largo (cm)</label>
+            <input class="input" type="number" id="largo" min="60" max="200" value="110" inputmode="numeric">
+          </div>
+          <div>
+            <label class="field-label" for="ancho">Ancho (cm)</label>
+            <input class="input" type="number" id="ancho" min="40" max="120" value="68" inputmode="numeric">
+          </div>
+        </div>
+        <label class="check" for="rampa"><input type="checkbox" id="rampa" checked><span>Requiero vehículo con rampa de acceso</span></label>
+        <label class="check" for="asistencia"><input type="checkbox" id="asistencia" checked><span>Necesito asistencia del conductor para el abordaje</span></label>
+        <p class="small muted">Asignaremos un vehículo compatible con estas dimensiones y necesidades (3.10).</p>
+      </fieldset>
+
+      <div class="form-error-banner" id="confirm-error" role="alert"></div>
+      <p class="small muted">Al confirmar aceptas la política de cancelación (RN3) y la protección de tus datos personales (NF4 · NF5).</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="btn btn-ghost" href="viaje-configurar.html">← Cambiar ruta</a>
+        <button class="btn" type="button" id="confirm-trip" style="flex:1;min-width:200px;font-size:1.05rem;padding:.9rem">Confirmar viaje</button>
+      </div>
+    </section>
+
+    <div class="stack">
+      <div class="map-panel" id="confirm-map"></div>
+      <div class="card-block">
+        <p class="eyebrow">Conductor asignado (RN2)</p>
+        <div class="driver-row" style="border:0;background:transparent;padding:.4rem 0">
+          <div class="avatar" aria-hidden="true">JL</div>
+          <div><b>José López</b> · <span class="rating">★ 4.9</span><br><span class="muted small">Auto gris · ABC-123 · 1 240 viajes</span></div>
+          <div class="eta-pill"><b>4 min</b>al recojo</div>
+        </div>
+        <p class="small muted">El sistema asigna por disponibilidad, proximidad, ETA y calificación (RN2). Objetivo: menos de 10 segundos (F4).</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/map.js?v=13"></script>
+<script src="js/viaje-confirmar.js?v=13"></script>
+</body>
+</html>

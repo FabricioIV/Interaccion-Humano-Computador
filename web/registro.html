@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoRide · Crear cuenta de pasajero</title>
+<meta name="description" content="Regístrate en GoRide como pasajero: correo y teléfono verificados por SMS (F1). Viajes seguros con conductores verificados.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300808F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial Black,Arial' font-weight='800'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="site-header" data-active=""></header>
+
+<main id="main" class="page">
+  <div class="app-grid cols-7-5" style="align-items:start">
+    <section class="card-block" aria-labelledby="reg-title">
+      <p class="eyebrow">Paso 1 de 1 · Cuenta de pasajero</p>
+      <h1 id="reg-title" style="font-size:1.8rem;letter-spacing:-.02em">Registro de pasajero</h1>
+      <p class="muted" style="margin-bottom:1.1rem">Crea tu cuenta con correo y teléfono. Verificaremos tu identidad por SMS (F1).</p>
+
+      <div class="form-error-banner" id="reg-error" role="alert"></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="nombres">Nombres *</label>
+            <input class="input" type="text" id="nombres" name="nombres" autocomplete="given-name" required maxlength="60" placeholder="Fabricio" aria-describedby="nombres-error" pattern="[A-Za-záéíóúüñÁÉÍÓÚÜÑ][A-Za-záéíóúüñÁÉÍÓÚÜÑ .'\-]{1,59}">
+            <p class="field-error" id="nombres-error">Nombres: solo letras y espacios (2–60 caracteres).</p>
+          </div>
+          <div>
+            <label class="field-label" for="apellidos">Apellidos *</label>
+            <input class="input" type="text" id="apellidos" name="apellidos" autocomplete="family-name" required maxlength="60" placeholder="Inca Vásquez" aria-describedby="apellidos-error" pattern="[A-Za-záéíóúüñÁÉÍÓÚÜÑ][A-Za-záéíóúüñÁÉÍÓÚÜÑ .'\-]{1,59}">
+            <p class="field-error" id="apellidos-error">Apellidos: solo letras y espacios (2–60 caracteres).</p>
+          </div>
+          <div class="full">
+            <label class="field-label" for="email">Correo electrónico *</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="nombre@correo.com" aria-describedby="email-error">
+            <p class="field-error" id="email-error">Correo inválido. Formato: nombre@correo.com</p>
+          </div>
+          <div class="full">
+            <label class="field-label" for="telefono">Teléfono (móvil) *</label>
+            <input class="input" type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="+51 912 345 678" aria-describedby="tel-hint telefono-error">
+            <p class="field-hint" id="tel-hint">Formato: +51 9XXXXXXXX · 9 dígitos, empieza con 9.</p>
+            <p class="field-error" id="telefono-error">Teléfono inválido. Usa 9 dígitos empezando con 9 (ej. +51 912 345 678).</p>
+          </div>
+          <div>
+            <label class="field-label" for="password">Contraseña *</label>
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password" required minlength="8" placeholder="Mín. 8 caracteres, con letra y número" aria-describedby="password-error">
+            <p class="field-error" id="password-error">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+          </div>
+          <div>
+            <label class="field-label" for="password2">Repite la contraseña *</label>
+            <input class="input" type="password" id="password2" name="password2" autocomplete="new-password" required minlength="8" placeholder="Repite la contraseña" aria-describedby="password2-error">
+            <p class="field-error" id="password2-error">Las contraseñas no coinciden.</p>
+          </div>
+        </div>
+
+        <label class="check" for="terms" style="margin-top:.9rem">
+          <input type="checkbox" id="terms" required>
+          <span>Acepto los <a class="link" href="index.html#reglas">términos del servicio y la política de cancelación</a> (tolerancia 3 minutos; luego se aplica tarifa fija, RN3). *</span>
+        </label>
+        <label class="check" for="geo">
+          <input type="checkbox" id="geo">
+          <span>Autorizo el uso de mi ubicación durante el viaje para rastreo en tiempo real (NF5). Puedes revocarlo cuando quieras.</span>
+        </label>
+
+        <button class="btn btn-block" type="submit" id="reg-submit" style="margin-top:.8rem">Crear cuenta</button>
+        <p class="small muted" style="margin-top:.6rem">¿Ya tienes cuenta? <a class="link" href="login.html">Inicia sesión</a></p>
+      </form>
+    </section>
+
+    <aside class="stack" aria-label="Beneficios de registrarte">
+      <div class="card-block">
+        <p class="eyebrow">Por qué crear una cuenta</p>
+        <h2 style="font-size:1.35rem;margin-bottom:.6rem">Todo tu viaje, en un solo lugar</h2>
+        <ul class="checklist">
+          <li><span class="ck-ok">✓</span> Tarifa y ruta visibles antes de confirmar</li>
+          <li><span class="ck-ok">✓</span> Seguimiento en tiempo real del conductor</li>
+          <li><span class="ck-ok">✓</span> Recibos y historial de todos tus viajes</li>
+          <li><span class="ck-ok">✓</span> GoRide Adaptado para personas con movilidad reducida</li>
+          <li><span class="ck-ok">✓</span> Compartir viaje con tus contactos de confianza</li>
+        </ul>
+      </div>
+      <div class="card-block">
+        <p class="eyebrow">Seguridad</p>
+        <h3 style="font-size:1.05rem;margin-bottom:.4rem">Datos protegidos</h3>
+        <p class="muted small">Contraseña cifrada con scrypt, sesiones con token y caducidad de 7 días, y datos personales tratados solo con tu autorización (NF4 · NF5).</p>
+      </div>
+      <div class="card-block">
+        <p class="eyebrow">¿Eres conductor?</p>
+        <p class="muted small" style="margin-bottom:.5rem">Registra tu vehículo y documentos para ofrecer viajes (RN1).</p>
+        <a class="btn btn-ghost btn-block" href="registro-conductor.html">Quiero ser conductor</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js?v=13"></script>
+<script src="js/common.js?v=13"></script>
+<script src="js/validate.js?v=13"></script>
+<script src="js/registro.js?v=13"></script>
+</body>
+</html>
