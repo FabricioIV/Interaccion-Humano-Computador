@@ -163,3 +163,12 @@ La app usa **Google Maps** como mapa principal. Hay dos modos según tu clave de
 
 - Los wireframes (PC 9/PC 11) son páginas funcionales; el testeo (PC 10) y el SUS **son simulados**, como indica el propio informe, y el dashboard lo advierte.
 - Google Maps: en `viaje-configurar.html` hay un conmutador **Mapa GoRide (SVG, offline)** / **Google Maps (embed con indicaciones, requiere internet)**.
+
+## 🔗 Enlaces de entrega
+
+| Documento / Enlace | Descripción |
+|---|---|
+| **Presentación (Canva)** | [https://canva.link/x9exxspe58r3b75](https://canva.link/x9exxspe58r3b75) — Exposición con Elevator Pitch, demo y resultados |
+| **Informe de Medición PC 10** | `../informe/EF_Informe_Medicion_IHUCOM.docx` — Testeo usabilidad completo |
+| **Dashboard interactivo** | `/dashboard.html` (solo admin) — 6 gráficas SVG con métricas |
+| **Repositorio GitHub** | [github.com/FabricioIV/Interaccion-Humano-Computador](https://github.com/FabricioIV/Interaccion-Humano-Computador) |
